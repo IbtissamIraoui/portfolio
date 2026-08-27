@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import axios from 'axios';
 
 interface Project {
@@ -19,6 +19,7 @@ interface GitHubProject {
   topics: string[];
   language: string | null;
   stargazers_count: number;
+  private: boolean;
 }
 
 export const useGitHubProjects = () => {
@@ -49,7 +50,7 @@ export const useGitHubProjects = () => {
 
 export const getProjectCategory = (topics: string[], language: string | null): string[] => {
   const categories: string[] = [];
-  
+
   const webTechs = ['react', 'vue', 'angular', 'html', 'css', 'javascript', 'typescript', 'frontend', 'web'];
   const backendTechs = ['nodejs', 'laravel', 'php', 'java', 'spring', 'django', 'fastapi', 'backend'];
   const aiTechs = ['ai', 'machine-learning', 'deep-learning', 'tensorflow', 'pytorch', 'rag', 'llm'];
