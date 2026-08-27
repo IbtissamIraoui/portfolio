@@ -1,0 +1,404 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
+
+export type Language = 'fr' | 'en' | 'ar';
+
+interface LanguageContextType {
+  language: Language;
+  setLanguage: (lang: Language) => void;
+  t: (key: string) => string;
+  direction: 'ltr' | 'rtl';
+}
+
+const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+
+// Traductions centralisées
+const translations = {
+  fr: {
+    nav: {
+      home: 'Accueil',
+      about: 'À propos',
+      skills: 'Compétences',
+      projects: 'Projets',
+      experience: 'Expériences',
+      education: 'Formation',
+      contact: 'Contact',
+    },
+    hero: {
+      title: 'Développeuse Full-Stack & Administratrice Réseau',
+      subtitle: 'Étudiante en Ingénierie Informatique | Experte en technologies Web & Réseaux',
+      cta: 'Télécharger mon CV',
+    },
+    about: {
+      title: 'À propos de',
+      titleHighlight: 'moi',
+      intro1: 'Je suis <strong>Ibtissam Iraoui</strong>, une développeuse passionnée et étudiante ingénieure à l\'ENSA El Jadida. Avec une solide formation en informatique, je maîtrise les technologies modernes du développement web et des systèmes.',
+      intro2: 'Ma <strong>double compétence</strong> en développement Full-Stack et administration réseau me permet d\'appréhender les projets de manière holistique, du frontend jusqu\'à l\'infrastructure. Je suis particulièrement intéressée par le <strong>cloud computing</strong>, la <strong>cybersécurité</strong> et l\'<strong>intelligence artificielle</strong>.',
+      description: 'Découvrez mes compétences techniques et mes domaines d\'expertise.',
+      highlights: {
+        fullstack: { title: 'Développement Full-Stack', description: 'Expertise en frontend (React, Vue) et backend (Node.js, Laravel, Django)' },
+        network: { title: 'Administration Réseau', description: 'Compétences en systèmes, réseaux TCP/IP, sécurité et infrastructure' },
+        cloud: { title: 'Cloud & DevOps', description: 'Connaissances en AWS, Azure, Docker et déploiement d\'applications' },
+        ai: { title: 'IA & Machine Learning', description: 'Intérêt pour les LLMs, RAG, agents IA et solutions innovantes' },
+        security: { title: 'Cybersécurité', description: 'Fondamentaux en sécurité réseau, firewalls, VPN et Linux hardening' },
+        teamwork: { title: 'Travail en Équipe', description: 'Capacité à résoudre des problèmes complexes collaborativement' },
+      },
+      stats: {
+        projects: 'Projets',
+        experience: 'Années',
+        technologies: 'Technos',
+      },
+    },
+    skills: {
+      title: 'Mes',
+      titleHighlight: 'Compétences',
+      frontend: 'Frontend',
+      backend: 'Backend',
+      devops: 'DevOps',
+      mobile: 'Mobile',
+      databases: 'Bases de données',
+      tools: 'Outils',
+      other: 'Autres',
+      toolsTitle: 'Outils & Méthodologies',
+    },
+    projects: {
+      title: 'Mes Projets',
+      sectionTitle: 'Mes',
+      sectionTitleHighlight: 'Projets',
+      subtitle: 'Découvrez mes projets récents sur GitHub',
+      viewOnGithub: 'Voir sur GitHub',
+      viewAll: 'Voir tous mes projets sur GitHub →',
+      repository: 'Dépôt',
+      all: 'Tous',
+      noResults: 'Aucun projet trouvé dans cette catégorie',
+      loading: 'Chargement des projets...',
+    },
+    experience: {
+      sectionTitle: 'Mes',
+      sectionTitleHighlight: 'Expériences',
+      subtitle: 'Mon parcours professionnel et mes stages',
+    },
+    education: {
+      sectionTitle: 'Parcours',
+      sectionTitleHighlight: 'Académique',
+      title: 'Formation',
+      degree: 'Diplôme',
+      certificatesTitle: 'Formations &',
+      certificatesTitleHighlight: 'Certificats',
+      languagesTitle: 'Langues',
+      certifications: 'Certifications',
+      languages: 'Langues',
+      proficiency: 'Maîtrise',
+      level: 'Niveau',
+      native: 'Natif',
+    },
+    contact: {
+      title: 'Me contacter',
+      sectionTitle: 'Parlons',
+      sectionTitleHighlight: 'Ensemble',
+      subtitle: 'Je suis à la recherche d\'une opportunité de stage. Contactez-moi !',
+      methodsTitle: 'Moyens de contact',
+      collaborationTitle: '🚀 Intéressée par une collaboration ?',
+      collaborationText: 'Je suis open à des offres de stage, freelance ou toute opportunité dans les domaines du développement, des systèmes, du cloud ou de l\'IA.',
+      name: 'Votre nom',
+      namePlaceholder: 'Entrez votre nom',
+      email: 'Votre email',
+      emailPlaceholder: 'votre@email.com',
+      subject: 'Sujet',
+      subjectPlaceholder: 'Sujet de votre message',
+      message: 'Message',
+      messagePlaceholder: 'Votre message...',
+      send: 'Envoyer le message',
+      success: '✅ Envoyé !',
+      error: 'Erreur lors de l\'envoi du message',
+    },
+    footer: {
+      description: 'Développeuse Full-Stack & Administratrice Réseau. Passionnée par l\'innovation et la technologie.',
+      navigation: 'Navigation',
+      followMe: 'Suivez-moi',
+      madeWith: 'Fait avec',
+      by: 'par Ibtissam',
+      rights: 'Tous droits réservés',
+      techStack: 'Portfolio créé avec React, Tailwind CSS et Framer Motion',
+      links: {
+        about: 'À propos',
+        skills: 'Compétences',
+        projects: 'Projets',
+        experience: 'Expériences',
+        education: 'Éducation',
+        contact: 'Contact',
+      },
+    },
+  },
+  en: {
+    nav: {
+      home: 'Home',
+      about: 'About',
+      skills: 'Skills',
+      projects: 'Projects',
+      experience: 'Experience',
+      education: 'Education',
+      contact: 'Contact',
+    },
+    hero: {
+      title: 'Full-Stack Developer & Network Administrator',
+      subtitle: 'Computer Science Engineering Student | Expert in Web & Network Technologies',
+      cta: 'Download my CV',
+    },
+    about: {
+      title: 'About',
+      titleHighlight: 'Me',
+      intro1: 'I am <strong>Ibtissam Iraoui</strong>, a passionate developer and engineering student at ENSA El Jadida. With a solid background in computer science, I master modern web development and systems technologies.',
+      intro2: 'My <strong>dual expertise</strong> in Full-Stack development and network administration allows me to approach projects holistically, from frontend to infrastructure. I am particularly interested in <strong>cloud computing</strong>, <strong>cybersecurity</strong>, and <strong>artificial intelligence</strong>.',
+      description: 'Discover my technical skills and areas of expertise.',
+      highlights: {
+        fullstack: { title: 'Full-Stack Development', description: 'Expertise in frontend (React, Vue) and backend (Node.js, Laravel, Django)' },
+        network: { title: 'Network Administration', description: 'Skills in systems, TCP/IP networks, security and infrastructure' },
+        cloud: { title: 'Cloud & DevOps', description: 'Knowledge in AWS, Azure, Docker and application deployment' },
+        ai: { title: 'AI & Machine Learning', description: 'Interest in LLMs, RAG, AI agents and innovative solutions' },
+        security: { title: 'Cybersecurity', description: 'Fundamentals in network security, firewalls, VPN and Linux hardening' },
+        teamwork: { title: 'Teamwork', description: 'Ability to solve complex problems collaboratively' },
+      },
+      stats: {
+        projects: 'Projects',
+        experience: 'Years',
+        technologies: 'Tech Stack',
+      },
+    },
+    skills: {
+      title: 'My',
+      titleHighlight: 'Skills',
+      frontend: 'Frontend',
+      backend: 'Backend',
+      devops: 'DevOps',
+      mobile: 'Mobile',
+      databases: 'Databases',
+      tools: 'Tools',
+      other: 'Other',
+      toolsTitle: 'Tools & Methodologies',
+    },
+    projects: {
+      title: 'My Projects',
+      sectionTitle: 'My',
+      sectionTitleHighlight: 'Projects',
+      subtitle: 'Discover my recent projects on GitHub',
+      viewOnGithub: 'View on GitHub',
+      viewAll: 'View all my projects on GitHub →',
+      repository: 'Repository',
+      all: 'All',
+      noResults: 'No projects found in this category',
+      loading: 'Loading projects...',
+    },
+    experience: {
+      sectionTitle: 'My',
+      sectionTitleHighlight: 'Experience',
+      subtitle: 'My professional journey and internships',
+    },
+    education: {
+      sectionTitle: 'Academic',
+      sectionTitleHighlight: 'Journey',
+      title: 'Education',
+      degree: 'Degree',
+      certificatesTitle: 'Training &',
+      certificatesTitleHighlight: 'Certificates',
+      languagesTitle: 'Languages',
+      certifications: 'Certifications',
+      languages: 'Languages',
+      proficiency: 'Proficiency',
+      level: 'Level',
+      native: 'Native',
+    },
+    contact: {
+      title: 'Contact Me',
+      sectionTitle: 'Let\'s',
+      sectionTitleHighlight: 'Talk',
+      subtitle: 'I am looking for an internship opportunity. Contact me!',
+      methodsTitle: 'Contact methods',
+      collaborationTitle: '🚀 Interested in collaborating?',
+      collaborationText: 'I am open to internship offers, freelance work, or any opportunity in development, systems, cloud, or AI.',
+      name: 'Your name',
+      namePlaceholder: 'Enter your name',
+      email: 'Your email',
+      emailPlaceholder: 'your@email.com',
+      subject: 'Subject',
+      subjectPlaceholder: 'Subject of your message',
+      message: 'Message',
+      messagePlaceholder: 'Your message...',
+      send: 'Send message',
+      success: '✅ Sent!',
+      error: 'Error sending message',
+    },
+    footer: {
+      description: 'Full-Stack Developer & Network Administrator. Passionate about innovation and technology.',
+      navigation: 'Navigation',
+      followMe: 'Follow me',
+      madeWith: 'Made with',
+      by: 'by Ibtissam',
+      rights: 'All rights reserved',
+      techStack: 'Portfolio built with React, Tailwind CSS and Framer Motion',
+      links: {
+        about: 'About',
+        skills: 'Skills',
+        projects: 'Projects',
+        experience: 'Experience',
+        education: 'Education',
+        contact: 'Contact',
+      },
+    },
+  },
+  ar: {
+    nav: {
+      home: 'الرئيسية',
+      about: 'حول',
+      skills: 'المهارات',
+      projects: 'المشاريع',
+      experience: 'الخبرات',
+      education: 'التعليم',
+      contact: 'اتصل',
+    },
+    hero: {
+      title: 'مطورة كاملة الكدسة ومسؤولة الشبكات',
+      subtitle: 'طالبة هندسة علوم الحاسوب | خبيرة في تقنيات الويب والشبكات',
+      cta: 'تحميل السيرة الذاتية',
+    },
+    about: {
+      title: 'عن',
+      titleHighlight: 'نفسي',
+      intro1: 'أنا <strong>ابتسام إراوي</strong>، مطورة شغوفة وطالبة هندسة في المدرسة الوطنية للعلوم التطبيقية بالجديدة. بخلفية قوية في علوم الحاسوب، أتقن التقنيات الحديثة لتطوير الويب والأنظمة.',
+      intro2: '<strong>كفاءتي المزدوجة</strong> في تطوير Full-Stack وإدارة الشبكات تمكنني من التعامل مع المشاريع بشكل شامل، من الواجهة الأمامية إلى البنية التحتية. أهتم بشكل خاص بـ<strong>الحوسبة السحابية</strong> و<strong>الأمن السيبراني</strong> و<strong>الذكاء الاصطناعي</strong>.',
+      description: 'اكتشف مهاراتي التقنية ومجالات خبرتي.',
+      highlights: {
+        fullstack: { title: 'تطوير كامل', description: 'خبرة في الواجهة الأمامية (React, Vue) والخلفية (Node.js, Laravel, Django)' },
+        network: { title: 'إدارة الشبكات', description: 'مهارات في الأنظمة وشبكات TCP/IP والأمان والبنية التحتية' },
+        cloud: { title: 'السحابة و DevOps', description: 'معرفة بـ AWS و Azure و Docker ونشر التطبيقات' },
+        ai: { title: 'الذكاء الاصطناعي', description: 'اهتمام بنماذج اللغة الكبيرة و RAG وعملاء الذكاء الاصطناعي' },
+        security: { title: 'الأمن السيبراني', description: 'أساسيات أمن الشبكات وجدران الحماية و VPN وتأمين Linux' },
+        teamwork: { title: 'العمل الجماعي', description: 'القدرة على حل المشكلات المعقدة بشكل تعاوني' },
+      },
+      stats: {
+        projects: 'المشاريع',
+        experience: 'سنوات',
+        technologies: 'التقنيات',
+      },
+    },
+    skills: {
+      title: '',
+      titleHighlight: 'المهارات',
+      frontend: 'الواجهة الأمامية',
+      backend: 'الواجهة الخلفية',
+      devops: 'التطوير والعمليات',
+      mobile: 'المحمول',
+      databases: 'قواعد البيانات',
+      tools: 'الأدوات',
+      other: 'أخرى',
+      toolsTitle: 'الأدوات والمنهجيات',
+    },
+    projects: {
+      title: 'مشاريعي',
+      sectionTitle: '',
+      sectionTitleHighlight: 'مشاريعي',
+      subtitle: 'اكتشف مشاريعي الأخيرة على GitHub',
+      viewOnGithub: 'اعرض على GitHub',
+      viewAll: 'عرض جميع مشاريعي على GitHub ←',
+      repository: 'المستودع',
+      all: 'الكل',
+      noResults: 'لم يتم العثور على مشاريع في هذه الفئة',
+      loading: 'جاري تحميل المشاريع...',
+    },
+    experience: {
+      sectionTitle: '',
+      sectionTitleHighlight: 'خبراتي',
+      subtitle: 'مساري المهني والتدريب',
+    },
+    education: {
+      sectionTitle: 'المسار',
+      sectionTitleHighlight: 'الأكاديمي',
+      title: 'التعليم',
+      degree: 'الدرجة',
+      certificatesTitle: 'التدريب و',
+      certificatesTitleHighlight: 'الشهادات',
+      languagesTitle: 'اللغات',
+      certifications: 'الشهادات',
+      languages: 'اللغات',
+      proficiency: 'المستوى',
+      level: 'المستوى',
+      native: 'لغة أم',
+    },
+    contact: {
+      title: 'اتصل بي',
+      sectionTitle: 'لنتحدث',
+      sectionTitleHighlight: 'معاً',
+      subtitle: 'أبحث عن فرصة تدريب. تواصل معي!',
+      methodsTitle: 'طرق التواصل',
+      collaborationTitle: '🚀 مهتم بالتعاون؟',
+      collaborationText: 'أنا منفتحة على عروض التدريب والعمل الحر أو أي فرصة في مجالات التطوير والأنظمة والسحابة أو الذكاء الاصطناعي.',
+      name: 'اسمك',
+      namePlaceholder: 'أدخل اسمك',
+      email: 'بريدك الإلكتروني',
+      emailPlaceholder: 'your@email.com',
+      subject: 'الموضوع',
+      subjectPlaceholder: 'موضوع رسالتك',
+      message: 'الرسالة',
+      messagePlaceholder: 'رسالتك...',
+      send: 'إرسال الرسالة',
+      success: '✅ تم الإرسال!',
+      error: 'خطأ في إرسال الرسالة',
+    },
+    footer: {
+      description: 'مطورة كاملة الكدسة ومسؤولة الشبكات. شغوفة بالابتكار والتكنولوجيا.',
+      navigation: 'التنقل',
+      followMe: 'تابعني',
+      madeWith: 'تم إنشاؤه بـ',
+      by: 'بواسطة ابتسام',
+      rights: 'جميع الحقوق محفوظة',
+      techStack: 'تم إنشاء الموقع باستخدام React و Tailwind CSS و Framer Motion',
+      links: {
+        about: 'حول',
+        skills: 'المهارات',
+        projects: 'المشاريع',
+        experience: 'الخبرات',
+        education: 'التعليم',
+        contact: 'اتصل',
+      },
+    },
+  },
+};
+
+export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [language, setLanguageState] = useState<Language>(() => {
+    const saved = localStorage.getItem('language') as Language | null;
+    return saved || 'fr';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('language', language);
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+  }, [language]);
+
+  const setLanguage = (lang: Language) => {
+    setLanguageState(lang);
+  };
+
+  const t = (key: string): string => {
+    const keys = key.split('.');
+    let value: any = translations[language];
+    for (const k of keys) {
+      value = value?.[k];
+    }
+    return value || key;
+  };
+
+  const direction = language === 'ar' ? 'rtl' : 'ltr';
+
+  return (
+    <LanguageContext.Provider value={{ language, setLanguage, t, direction }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+};
+
+export const useLanguage = () => {
+  const context = useContext(LanguageContext);
+  if (!context) throw new Error('useLanguage must be used within LanguageProvider');
+  return context;
+};
