@@ -7,6 +7,7 @@ const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showLanguageMenu, setShowLanguageMenu] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
   const { theme, toggleTheme } = useTheme();
   const { language, setLanguage, t } = useLanguage();
 
@@ -17,6 +18,20 @@ const Navbar: React.FC = () => {
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = ['about', 'skills', 'experience', 'projects', 'education', 'contact'];
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveSection(`#${visible.target.id}`);
+    }, { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.1, 0.3] });
+    sectionIds.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+    return () => observer.disconnect();
   }, []);
 
   const navLinks = [
@@ -62,8 +77,8 @@ const Navbar: React.FC = () => {
             <motion.a
               key={link.name}
               href={link.href}
-              whileHover={{ color: '#FFA4A4' }}
-              className="text-gray-700 dark:text-gray-300 font-semibold hover:text-coral dark:hover:text-coral-light transition-colors"
+              whileHover={{ color: '#A83232' }}
+              className={`font-semibold transition-colors ${activeSection === link.href ? 'text-coral-strong dark:text-coral underline decoration-coral decoration-2 underline-offset-8' : 'text-gray-700 dark:text-gray-300 hover:text-coral-strong dark:hover:text-coral-light'}`}
             >
               {link.name}
             </motion.a>

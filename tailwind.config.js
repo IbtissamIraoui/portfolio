@@ -12,6 +12,8 @@ export default {
         'mint': '#BADFDB',
         'coral': '#FFA4A4',
         'coral-light': '#FFBDBD',
+        'coral-strong': '#A83232',
+        'mint-strong': '#28645F',
       },
       animation: {
         'fade-in': 'fadeIn 0.8s ease-in-out',

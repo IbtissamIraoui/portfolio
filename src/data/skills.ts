@@ -11,20 +11,16 @@ export interface Skill {
 
 export interface SkillCategory {
   id: string;
-  label: string;
-  labelEn: string;
-  labelAr: string;
-  color: string; // Tailwind gradient or text color for the subtitle
+  translationKey: 'programming' | 'backendDevelopment' | 'frontendDevelopment' | 'databases' | 'devopsTools';
+  accent: 'coral' | 'mint';
   skills: Skill[];
 }
 
 export const skillCategories: SkillCategory[] = [
   {
     id: 'programming',
-    label: 'Programming Languages',
-    labelEn: 'Programming Languages',
-    labelAr: 'لغات البرمجة',
-    color: 'from-indigo-500 to-purple-500',
+    translationKey: 'programming',
+    accent: 'coral',
     skills: [
       { name: 'Java', icon: 'devicon-java-plain' },
       { name: 'Python', icon: 'devicon-python-plain' },
@@ -36,10 +32,8 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: 'backend',
-    label: 'Backend Development',
-    labelEn: 'Backend Development',
-    labelAr: 'تطوير الواجهة الخلفية',
-    color: 'from-emerald-500 to-teal-500',
+    translationKey: 'backendDevelopment',
+    accent: 'mint',
     skills: [
       { name: 'Spring Boot', icon: 'devicon-spring-plain' },
       { name: 'Spring Security', icon: 'devicon-spring-plain' },
@@ -52,10 +46,8 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: 'frontend',
-    label: 'Frontend Development',
-    labelEn: 'Frontend Development',
-    labelAr: 'تطوير الواجهة الأمامية',
-    color: 'from-sky-500 to-cyan-500',
+    translationKey: 'frontendDevelopment',
+    accent: 'coral',
     skills: [
       { name: 'Angular', icon: 'devicon-angular-plain' },
       { name: 'React', icon: 'devicon-react-original' },
@@ -69,10 +61,8 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: 'databases',
-    label: 'Bases de données',
-    labelEn: 'Databases',
-    labelAr: 'قواعد البيانات',
-    color: 'from-amber-500 to-orange-500',
+    translationKey: 'databases',
+    accent: 'mint',
     skills: [
       { name: 'MySQL', icon: 'devicon-mysql-plain' },
       { name: 'Oracle', icon: 'devicon-oracle-original' },
@@ -83,10 +73,8 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: 'devops',
-    label: 'DevOps / Outils',
-    labelEn: 'DevOps / Tools',
-    labelAr: 'DevOps / الأدوات',
-    color: 'from-rose-500 to-pink-500',
+    translationKey: 'devopsTools',
+    accent: 'coral',
     skills: [
       { name: 'Git', icon: 'devicon-git-plain' },
       { name: 'GitHub', icon: 'devicon-github-original' },

@@ -1,123 +1,150 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { skillCategories } from '../data/skills';
-import { useLanguage, type Language } from '../contexts';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Code2, Server, Layout, Database, Wrench, type LucideIcon } from 'lucide-react';
+import { skillCategories, type Skill, type SkillCategory } from '../data/skills';
+import { useLanguage } from '../contexts';
 
-/**
- * Reusable SkillChip component — a rounded pill with a Devicon icon and skill name.
- */
-const SkillChip: React.FC<{ name: string; icon: string }> = ({ name, icon }) => (
-  <motion.span
-    whileHover={{ y: -3, boxShadow: '0 8px 25px rgba(99,102,241,0.25)' }}
-    transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-    className="skill-chip inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full
-      bg-white/90 dark:bg-gray-700/90
-      border border-gray-200 dark:border-gray-600
-      hover:border-indigo-400 dark:hover:border-indigo-400
-      shadow-sm hover:shadow-md
-      text-sm font-medium text-gray-800 dark:text-gray-200
-      backdrop-blur-sm cursor-default
-      transition-colors duration-200
-      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
-    tabIndex={0}
-    role="listitem"
-    aria-label={name}
-  >
-    <i className={`${icon} text-lg`} aria-hidden="true" />
-    {name}
-  </motion.span>
-);
+const categoryIcons: Record<SkillCategory['id'], LucideIcon> = {
+  programming: Code2,
+  backend: Server,
+  frontend: Layout,
+  databases: Database,
+  devops: Wrench,
+};
 
-/**
- * Get the localized category label based on the current language.
- */
-const getCategoryLabel = (
-  cat: typeof skillCategories[number],
-  language: Language
-): string => {
-  switch (language) {
-    case 'en':
-      return cat.labelEn;
-    case 'ar':
-      return cat.labelAr;
-    default:
-      return cat.label;
-  }
+const accentStyles = {
+  coral: {
+    card: 'bg-coral/10 dark:bg-gray-800/95 border-coral/25 dark:border-coral/25',
+    bar: 'from-coral to-coral-light',
+    icon: 'bg-coral/25 text-coral-strong dark:bg-coral/20 dark:text-coral',
+    title: 'text-coral-strong dark:text-coral',
+    badge: 'bg-coral/25 text-coral-strong dark:bg-coral/20 dark:text-coral',
+    chip: 'border-coral/25 bg-white/75 hover:border-coral-strong hover:bg-coral/20 dark:border-coral/25 dark:bg-gray-700/80 dark:hover:border-coral dark:hover:bg-coral/20',
+    iconFallback: 'text-coral-strong dark:text-coral',
+    shadow: 'rgba(226,109,109,0.18)',
+  },
+  mint: {
+    card: 'bg-mint/25 dark:bg-gray-800/95 border-mint/40 dark:border-mint/30',
+    bar: 'from-mint to-mint-strong',
+    icon: 'bg-mint/50 text-mint-strong dark:bg-mint/20 dark:text-mint',
+    title: 'text-mint-strong dark:text-mint',
+    badge: 'bg-mint/50 text-mint-strong dark:bg-mint/20 dark:text-mint',
+    chip: 'border-mint/40 bg-white/75 hover:border-mint-strong hover:bg-mint/35 dark:border-mint/30 dark:bg-gray-700/80 dark:hover:border-mint dark:hover:bg-mint/15',
+    iconFallback: 'text-mint-strong dark:text-mint',
+    shadow: 'rgba(79,156,148,0.18)',
+  },
+} as const;
+
+const SkillChip: React.FC<{
+  skill: Skill;
+  accent: SkillCategory['accent'];
+  reducedMotion: boolean;
+}> = ({ skill, accent, reducedMotion }) => {
+  const style = accentStyles[accent];
+
+  return (
+    <motion.div
+      whileHover={reducedMotion ? undefined : { y: -2, boxShadow: `0 8px 18px ${style.shadow}` }}
+      transition={{ type: 'spring', stiffness: 340, damping: 22 }}
+      className={`skill-chip inline-flex cursor-default items-center gap-2.5 rounded-full border px-3.5 py-2 text-sm font-medium text-gray-800 shadow-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-cream dark:text-gray-100 dark:focus-visible:ring-offset-gray-900 ${style.chip}`}
+      tabIndex={0}
+      aria-label={skill.name}
+    >
+      <i className={`${skill.icon}-colored text-lg`} aria-hidden="true" />
+      <span>{skill.name}</span>
+    </motion.div>
+  );
+};
+
+const SkillCategoryCard: React.FC<{
+  category: SkillCategory;
+  title: string;
+  reducedMotion: boolean;
+}> = ({ category, title, reducedMotion }) => {
+  const Icon = categoryIcons[category.id];
+  const style = accentStyles[category.accent];
+  const cardVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: 'easeOut' as const } },
+  };
+  const chipVariants = {
+    hidden: { opacity: 0, y: 8 },
+    visible: (index: number) => ({
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.25, delay: index * 0.04, ease: 'easeOut' as const },
+    }),
+  };
+
+  return (
+    <motion.article
+      variants={reducedMotion ? undefined : cardVariants}
+      className={`group relative overflow-hidden rounded-2xl border p-5 shadow-sm backdrop-blur-sm transition-shadow duration-300 hover:shadow-lg md:p-6 ${style.card} ${category.id === 'programming' ? 'md:col-span-2' : ''}`}
+    >
+      <div className={`skill-accent-bar relative mb-5 h-1 overflow-hidden rounded-full bg-gradient-to-r ${style.bar}`}>
+        <span className="skill-accent-shine absolute inset-y-0 -left-1/3 w-1/3 bg-white/35" />
+      </div>
+
+      <div className="mb-5 flex items-center gap-3">
+        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${style.icon}`}>
+          <Icon size={21} aria-hidden="true" />
+        </span>
+        <h3 className={`min-w-0 flex-1 text-lg font-bold md:text-xl ${style.title}`}>{title}</h3>
+        <span className={`rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums ${style.badge}`} aria-label={`${category.skills.length}`}>
+          {category.skills.length}
+        </span>
+      </div>
+
+      <ul className="flex list-none flex-wrap gap-2.5 p-0" aria-label={title}>
+        {category.skills.map((skill, index) => (
+          <motion.li
+            key={skill.name}
+            custom={index}
+            variants={reducedMotion ? undefined : chipVariants}
+            className="list-none"
+          >
+            <SkillChip skill={skill} accent={category.accent} reducedMotion={reducedMotion} />
+          </motion.li>
+        ))}
+      </ul>
+    </motion.article>
+  );
 };
 
 const SkillsSection: React.FC = () => {
-  const { t, language } = useLanguage();
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15 },
-    },
-  };
-
-  const categoryVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: 'easeOut' as const },
-    },
-  };
+  const { t } = useLanguage();
+  const reducedMotion = useReducedMotion();
 
   return (
     <section
       id="skills"
-      className="py-20 px-4 bg-gradient-to-b from-cream dark:from-gray-900 to-white dark:to-gray-800 transition-colors duration-300"
+      className="bg-gradient-to-b from-cream to-white px-4 py-20 transition-colors duration-300 dark:from-gray-900 dark:to-gray-800"
       aria-labelledby="skills-heading"
     >
-      <div className="max-w-6xl mx-auto">
-        {/* Section Title */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2
-            id="skills-heading"
-            className="text-5xl md:text-6xl font-bold mb-4 text-gray-900 dark:text-white"
-          >
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-12 text-center md:mb-14">
+          <h2 id="skills-heading" className="mb-4 text-4xl font-bold text-gray-900 dark:text-white md:text-5xl">
             {t('skills.title')}{' '}
-            <span className="text-coral">{t('skills.titleHighlight')}</span>
+            <span className="text-coral-strong dark:text-coral">{t('skills.titleHighlight')}</span>
           </h2>
-          <div className="h-1 w-24 bg-coral mx-auto" />
-        </motion.div>
+          <div className="mx-auto h-1 w-24 rounded-full bg-coral" />
+        </div>
 
-        {/* All categories displayed at once */}
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-50px' }}
-          className="space-y-12"
+          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.08 } } }}
+          initial={reducedMotion ? false : 'hidden'}
+          whileInView={reducedMotion ? undefined : 'visible'}
+          viewport={{ once: true, margin: '-40px' }}
+          className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6"
+          aria-label={t('skills.titleHighlight')}
         >
           {skillCategories.map((category) => (
-            <motion.div
+            <SkillCategoryCard
               key={category.id}
-              variants={categoryVariants}
-              className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-gray-100 dark:border-gray-700/50"
-            >
-              {/* Category subtitle with gradient */}
-              <h3
-                className={`text-xl md:text-2xl font-bold mb-6 bg-gradient-to-r ${category.color} bg-clip-text text-transparent`}
-              >
-                {getCategoryLabel(category, language)}
-              </h3>
-
-              {/* Skills pills — flex-wrap */}
-              <div className="flex flex-wrap gap-3" role="list" aria-label={getCategoryLabel(category, language)}>
-                {category.skills.map((skill) => (
-                  <SkillChip key={skill.name} name={skill.name} icon={skill.icon} />
-                ))}
-              </div>
-            </motion.div>
+              category={category}
+              title={t(`skills.${category.translationKey}`)}
+              reducedMotion={Boolean(reducedMotion)}
+            />
           ))}
         </motion.div>
       </div>

@@ -78,7 +78,7 @@ a:hover {
 
 /* ─── Focus Visible (keyboard accessibility) ─── */
 *:focus-visible {
-  outline: 2px solid #6366f1;
+  outline: 2px solid #A83232;
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -98,4 +98,25 @@ a:hover {
 /* ─── Skill Chip subtle transition ─── */
 .skill-chip {
   will-change: transform, box-shadow;
+}
+
+.skill-accent-shine {
+  opacity: 0;
+  transform: skewX(-20deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .group:hover .skill-accent-shine {
+    opacity: 1;
+    animation: skill-shine 900ms ease-out;
+  }
+
+  .skill-accent-shine {
+    transition: opacity 200ms ease-out;
+  }
+}
+
+@keyframes skill-shine {
+  from { left: -35%; }
+  to { left: 110%; }
 }

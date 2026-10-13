@@ -24,6 +24,8 @@ const translations = {
       contact: 'Contact',
     },
     hero: {
+      available: 'Disponible pour un stage PFE — février 2027',
+      contactCta: 'Me contacter',
       title: 'Développeuse Full-Stack & Administratrice Réseau',
       subtitle: 'Étudiante en Ingénierie Informatique | Experte en technologies Web & Réseaux',
       cta: 'Télécharger mon CV',
@@ -59,6 +61,10 @@ const translations = {
       tools: 'Outils',
       other: 'Autres',
       toolsTitle: 'Outils & Méthodologies',
+      programming: 'Langages de programmation',
+      backendDevelopment: 'Développement backend',
+      frontendDevelopment: 'Développement frontend',
+      devopsTools: 'DevOps / Outils',
     },
     projects: {
       title: 'Mes Projets',
@@ -140,6 +146,8 @@ const translations = {
       contact: 'Contact',
     },
     hero: {
+      available: 'Available for a final-year internship — February 2027',
+      contactCta: 'Contact me',
       title: 'Full-Stack Developer & Network Administrator',
       subtitle: 'Computer Science Engineering Student | Expert in Web & Network Technologies',
       cta: 'Download my CV',
@@ -175,6 +183,10 @@ const translations = {
       tools: 'Tools',
       other: 'Other',
       toolsTitle: 'Tools & Methodologies',
+      programming: 'Programming Languages',
+      backendDevelopment: 'Backend Development',
+      frontendDevelopment: 'Frontend Development',
+      devopsTools: 'DevOps / Tools',
     },
     projects: {
       title: 'My Projects',
@@ -256,6 +268,8 @@ const translations = {
       contact: 'اتصل',
     },
     hero: {
+      available: 'متاحة لتدريب نهاية الدراسة — فبراير 2027',
+      contactCta: 'تواصلي معي',
       title: 'مطورة كاملة الكدسة ومسؤولة الشبكات',
       subtitle: 'طالبة هندسة علوم الحاسوب | خبيرة في تقنيات الويب والشبكات',
       cta: 'تحميل السيرة الذاتية',
@@ -291,6 +305,10 @@ const translations = {
       tools: 'الأدوات',
       other: 'أخرى',
       toolsTitle: 'الأدوات والمنهجيات',
+      programming: 'لغات البرمجة',
+      backendDevelopment: 'تطوير الواجهة الخلفية',
+      frontendDevelopment: 'تطوير الواجهة الأمامية',
+      devopsTools: 'DevOps / الأدوات',
     },
     projects: {
       title: 'مشاريعي',
@@ -385,7 +403,11 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     for (const k of keys) {
       value = value?.[k];
     }
-    return value || key;
+    if (value === undefined || value === null || value === '') {
+      if (import.meta.env.DEV) console.warn(`[i18n] Missing translation key "${key}" for language "${language}"`);
+      return key;
+    }
+    return value;
   };
 
   const direction = language === 'ar' ? 'rtl' : 'ltr';

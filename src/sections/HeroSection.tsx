@@ -15,7 +15,7 @@ import { useLanguage } from '../contexts';
 /* -------------------------------------------------------------------------- */
 
 // [À COMPLÉTER] : ajoute l'URL de ton LinkedIn. Tant qu'elle est vide, l'icône est masquée.
-const LINKEDIN_URL = '';
+const LINKEDIN_URL = 'https://www.linkedin.com/in/ibtissam-ira';
 const GITHUB_URL = 'https://github.com/IbtissamIraoui';
 const EMAIL = 'iraouiibtissam05@gmail.com';
 
