@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { educationData, certificatesData, languagesData } from '../data/education';
+import { educationData, languagesData } from '../data/education';
 import { useLanguage } from '../contexts';
 
 const EducationSection: React.FC = () => {
@@ -99,49 +99,6 @@ const EducationSection: React.FC = () => {
               </motion.div>
             ))}
           </div>
-        </motion.div>
-
-        {/* Certificates Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
-          <h3 className="text-4xl font-bold mb-12 text-center text-gray-900 dark:text-white">
-            {t('education.certificatesTitle')} <span className="text-coral">{t('education.certificatesTitleHighlight')}</span>
-          </h3>
-
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="grid md:grid-cols-3 gap-6"
-          >
-            {certificatesData.map((cert, index) => (
-              <motion.div
-                key={index}
-                variants={itemVariants}
-                whileHover={{ scale: 1.05, y: -10 }}
-                className="bg-gradient-to-br from-coral/20 to-mint/20 p-8 rounded-lg shadow-lg hover:shadow-xl transition-all border border-coral/30"
-              >
-                <div className="text-6xl mb-6 text-center">{cert.icon}</div>
-                <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2 text-center">
-                  {cert.title}
-                </h4>
-                <p className="text-coral font-semibold text-center mb-2">
-                  {cert.provider}
-                </p>
-                {cert.subtitle && (
-                  <p className="text-gray-600 dark:text-gray-400 text-sm text-center">
-                    {cert.subtitle}
-                  </p>
-                )}
-              </motion.div>
-            ))}
-          </motion.div>
         </motion.div>
 
         {/* Languages Section */}

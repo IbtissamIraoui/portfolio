@@ -10,6 +10,7 @@ import SkillsSection from './sections/SkillsSection'
 import ExperienceSection from './sections/ExperienceSection'
 import ProjectsSection from './sections/ProjectsSection'
 import EducationSection from './sections/EducationSection'
+import CertificationsSection from './sections/CertificationsSection'
 import ContactSection from './sections/ContactSection'
 import Footer from './sections/Footer'
 
@@ -61,7 +62,10 @@ function AppContent() {
         <WaveDivider fillTop={colors.white} fillBottom={colors.gray900} variant="wave2" />
 
         <EducationSection />
-        <WaveDivider fillTop={colors.cream} fillBottom={colors.whiteAlt} variant="wave3" flip />
+        <WaveDivider fillTop={colors.cream} fillBottom={colors.white} variant="wave3" flip />
+
+        <CertificationsSection />
+        <WaveDivider fillTop={colors.white} fillBottom={colors.whiteAlt} variant="wave1" />
 
         <ContactSection />
       </main>

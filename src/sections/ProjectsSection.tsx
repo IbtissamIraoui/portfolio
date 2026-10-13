@@ -1,46 +1,433 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { useGitHubProjects, getProjectCategory } from '../data/github';
-import { ExternalLink, Github, Star } from 'lucide-react';
-import { useLanguage } from '../contexts';
+import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Github, ExternalLink, Code2, X, Briefcase, GraduationCap } from 'lucide-react';
+import { projectsData, projectFilterCategories, type Project } from '../data/projects';
+import { useLanguage, type Language } from '../contexts';
 
-const ProjectsSection: React.FC = () => {
-  const { projects, loading, error } = useGitHubProjects();
-  const [selectedFilter, setSelectedFilter] = useState<string | null>(null);
-  const { t } = useLanguage();
+/* ────────────────────────────────────────────
+   Helpers
+   ──────────────────────────────────────────── */
 
-  const filters = ['Web', 'Backend', 'IA', 'Réseaux'];
+const getProjectDescription = (project: Project, language: Language): string => {
+  switch (language) {
+    case 'en':
+      return project.descriptionEn;
+    case 'ar':
+      return project.descriptionAr;
+    default:
+      return project.description;
+  }
+};
 
-  const filteredProjects = selectedFilter
-    ? projects.filter((project) => {
-        const categories = getProjectCategory(project.topics, project.language);
-        return categories.includes(selectedFilter);
-      })
-    : projects.slice(0, 9);
+const getDetailedDescription = (project: Project, language: Language): string[] => {
+  switch (language) {
+    case 'en':
+      return project.detailedDescriptionEn;
+    case 'ar':
+      return project.detailedDescriptionAr;
+    default:
+      return project.detailedDescription;
+  }
+};
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
+const getBadge = (project: Project, language: Language): string => {
+  switch (language) {
+    case 'en':
+      return project.badgeEn;
+    case 'ar':
+      return project.badgeAr;
+    default:
+      return project.badge;
+  }
+};
+
+/* ────────────────────────────────────────────
+   Placeholder Image (SVG inline – matches palette)
+   ──────────────────────────────────────────── */
+
+const ProjectPlaceholder: React.FC<{ title: string }> = ({ title }) => (
+  <div
+    className="flex flex-col items-center justify-center h-full w-full
+      bg-gradient-to-br from-coral/10 via-cream to-mint/20
+      dark:from-coral/5 dark:via-gray-800 dark:to-mint/10"
+    aria-hidden="true"
+  >
+    <Code2 className="w-10 h-10 text-coral/40 dark:text-coral/30 mb-2" />
+    <span className="text-xs font-medium text-gray-400 dark:text-gray-500 max-w-[80%] text-center truncate">
+      {title}
+    </span>
+  </div>
+);
+
+/* ────────────────────────────────────────────
+   Modal
+   ──────────────────────────────────────────── */
+
+interface ProjectModalProps {
+  project: Project;
+  language: Language;
+  onClose: () => void;
+}
+
+const ProjectModal: React.FC<ProjectModalProps> = ({ project, language, onClose }) => {
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Trap focus inside the modal
+  useEffect(() => {
+    const modal = modalRef.current;
+    if (!modal) return;
+
+    const focusableSelectors =
+      'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+    const focusableElements = modal.querySelectorAll<HTMLElement>(focusableSelectors);
+    const firstFocusable = focusableElements[0];
+    const lastFocusable = focusableElements[focusableElements.length - 1];
+
+    closeButtonRef.current?.focus();
+
+    const handleTab = (e: KeyboardEvent) => {
+      if (e.key === 'Tab') {
+        if (e.shiftKey) {
+          if (document.activeElement === firstFocusable) {
+            e.preventDefault();
+            lastFocusable?.focus();
+          }
+        } else {
+          if (document.activeElement === lastFocusable) {
+            e.preventDefault();
+            firstFocusable?.focus();
+          }
+        }
+      }
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    document.addEventListener('keydown', handleTab);
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.removeEventListener('keydown', handleTab);
+      document.body.style.overflow = '';
+    };
+  }, [onClose]);
+
+  const handleBackdropClick = (e: React.MouseEvent) => {
+    if (e.target === e.currentTarget) onClose();
   };
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5 },
-    },
+  const detailedDesc = getDetailedDescription(project, language);
+  const badge = getBadge(project, language);
+  const isPro = project.category.includes('Full-Stack');
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={`modal-title-${project.id}`}
+      onClick={handleBackdropClick}
+    >
+      <motion.div
+        ref={modalRef}
+        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.95, y: 20 }}
+        transition={{ duration: 0.25 }}
+        className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto
+          bg-white dark:bg-gray-800 rounded-2xl shadow-2xl
+          border border-gray-200 dark:border-gray-700"
+      >
+        {/* Close button */}
+        <button
+          ref={closeButtonRef}
+          onClick={onClose}
+          className="absolute top-4 right-4 z-10 p-2 rounded-full
+            bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300
+            hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors
+            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+          aria-label={language === 'en' ? 'Close modal' : language === 'ar' ? 'إغلاق' : 'Fermer la modale'}
+        >
+          <X className="w-5 h-5" />
+        </button>
+
+        {/* Image area */}
+        <div className="relative w-full aspect-video bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800 overflow-hidden rounded-t-2xl">
+          {project.screenshot ? (
+            <img
+              src={project.screenshot}
+              alt={`Capture d'écran – ${project.title}`}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <ProjectPlaceholder title={project.title} />
+          )}
+        </div>
+
+        <div className="p-6 md:p-8">
+          {/* Badge */}
+          <div className="flex flex-wrap items-center gap-2 mb-3">
+            <span
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold
+                ${isPro
+                  ? 'bg-coral/15 text-coral border border-coral/30'
+                  : 'bg-mint/20 text-emerald-700 dark:text-mint border border-mint/40'}`}
+            >
+              {isPro ? <Briefcase className="w-3 h-3" /> : <GraduationCap className="w-3 h-3" />}
+              {badge}
+            </span>
+            <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
+              {project.year}
+            </span>
+          </div>
+
+          {/* Title */}
+          <h3
+            id={`modal-title-${project.id}`}
+            className="text-2xl font-bold text-gray-900 dark:text-white mb-4"
+          >
+            {project.title}
+          </h3>
+
+          {/* Detailed description */}
+          <ul className="space-y-2 mb-6">
+            {detailedDesc.map((line, i) => (
+              <li key={i} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                <span className="text-coral mt-0.5 flex-shrink-0">▸</span>
+                {line}
+              </li>
+            ))}
+          </ul>
+
+          {/* Tags */}
+          <div className="flex flex-wrap gap-2 mb-6">
+            {project.technologies.map((tech) => (
+              <span
+                key={tech}
+                className="px-3 py-1 rounded-full bg-coral/10 dark:bg-coral/20
+                  text-coral dark:text-coral-light
+                  text-xs font-semibold uppercase tracking-wide"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          {/* Action buttons */}
+          <div className="flex gap-3">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 flex items-center justify-center gap-2 px-5 py-3
+                  rounded-xl bg-gray-900 dark:bg-gray-700 text-white text-sm font-semibold
+                  hover:bg-gray-800 dark:hover:bg-gray-600 transition-colors
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2"
+              >
+                <Github className="w-4 h-4" aria-hidden="true" />
+                Code
+              </a>
+            )}
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 flex items-center justify-center gap-2 px-5 py-3
+                  rounded-xl bg-coral text-white text-sm font-semibold
+                  hover:bg-coral-light transition-colors
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2"
+              >
+                <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                Démo
+              </a>
+            )}
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+};
+
+/* ────────────────────────────────────────────
+   Project Card
+   ──────────────────────────────────────────── */
+
+const ProjectCard: React.FC<{
+  project: Project;
+  language: Language;
+  onOpenModal: (project: Project) => void;
+}> = ({ project, language, onOpenModal }) => {
+  const isPro = project.category.includes('Full-Stack');
+
+  return (
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{ duration: 0.4, ease: 'easeOut' }}
+      whileHover={{ y: -6 }}
+      className="group flex flex-col bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm
+        rounded-2xl border border-gray-200 dark:border-gray-700
+        shadow-sm hover:shadow-xl dark:hover:shadow-gray-900/40
+        overflow-hidden transition-shadow duration-300 cursor-pointer
+        focus-within:ring-2 focus-within:ring-coral"
+      onClick={() => onOpenModal(project)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onOpenModal(project);
+        }
+      }}
+      tabIndex={0}
+      role="button"
+      aria-label={`${language === 'en' ? 'View details for' : language === 'ar' ? 'عرض تفاصيل' : 'Voir les détails de'} ${project.title}`}
+    >
+      {/* Screenshot area */}
+      <div className="relative w-full aspect-video overflow-hidden">
+        {project.screenshot ? (
+          <img
+            src={project.screenshot}
+            alt={`Capture d'écran – ${project.title}`}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+        ) : (
+          <ProjectPlaceholder title={project.title} />
+        )}
+
+        {/* Badge — top right */}
+        <div className="absolute top-3 right-3" dir="ltr">
+          <span
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold backdrop-blur-sm
+              ${isPro
+                ? 'bg-coral/90 text-white'
+                : 'bg-mint/90 text-gray-800'}`}
+          >
+            {isPro ? <Briefcase className="w-3 h-3" /> : <GraduationCap className="w-3 h-3" />}
+            {isPro
+              ? (language === 'en' ? 'Professional' : language === 'ar' ? 'مهني' : 'Professionnel')
+              : (language === 'en' ? 'Academic' : language === 'ar' ? 'أكاديمي' : 'Académique')}
+          </span>
+        </div>
+
+        {/* Year — top left */}
+        <div className="absolute top-3 left-3" dir="ltr">
+          <span className="inline-flex items-center px-3 py-1.5 rounded-full bg-black/50 text-white text-xs font-semibold backdrop-blur-sm">
+            {project.year}
+          </span>
+        </div>
+      </div>
+
+      {/* Card body */}
+      <div className="flex flex-col flex-1 p-5 md:p-6">
+        {/* Title */}
+        <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2 group-hover:text-coral transition-colors">
+          {project.title}
+        </h3>
+
+        {/* Description */}
+        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-3 flex-1">
+          {getProjectDescription(project, language)}
+        </p>
+
+        {/* Technology pills */}
+        <div className="flex flex-wrap gap-2 mb-5">
+          {project.technologies.map((tech) => (
+            <span
+              key={tech}
+              className="px-2.5 py-1 rounded-full bg-coral/10 dark:bg-coral/20
+                text-coral dark:text-coral-light
+                text-xs font-semibold uppercase tracking-wide"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        {/* Action buttons — stop propagation so the card click doesn't fire */}
+        <div className="flex gap-3 mt-auto" onClick={(e) => e.stopPropagation()}>
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5
+                rounded-xl bg-gray-900 dark:bg-gray-700 text-white text-sm font-semibold
+                hover:bg-gray-800 dark:hover:bg-gray-600 transition-colors
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2"
+              aria-label={`GitHub — ${project.title}`}
+            >
+              <Github className="w-4 h-4" aria-hidden="true" />
+              Code
+            </a>
+          )}
+          {project.demoUrl && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5
+                rounded-xl bg-coral text-white text-sm font-semibold
+                hover:bg-coral-light transition-colors
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2"
+              aria-label={`Démo — ${project.title}`}
+            >
+              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+              Démo
+            </a>
+          )}
+        </div>
+      </div>
+    </motion.article>
+  );
+};
+
+/* ────────────────────────────────────────────
+   Projects Section
+   ──────────────────────────────────────────── */
+
+const ProjectsSection: React.FC = () => {
+  const { t, language } = useLanguage();
+  const [activeFilter, setActiveFilter] = useState('Tous');
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  const filteredProjects = useMemo(() => {
+    if (activeFilter === 'Tous') return projectsData;
+    return projectsData.filter((p) => p.category.includes(activeFilter));
+  }, [activeFilter]);
+
+  const handleOpenModal = useCallback((project: Project) => {
+    setSelectedProject(project);
+  }, []);
+
+  const handleCloseModal = useCallback(() => {
+    setSelectedProject(null);
+  }, []);
+
+  const getFilterLabel = (filter: string): string => {
+    if (filter === 'Tous') {
+      return t('projects.all');
+    }
+    return filter;
   };
 
   return (
-    <section id="projects" className="py-20 px-4 bg-white dark:bg-gray-800 transition-colors duration-300">
+    <section
+      id="projects"
+      className="py-20 px-4 bg-white dark:bg-gray-800 transition-colors duration-300"
+      aria-labelledby="projects-heading"
+    >
       <div className="max-w-6xl mx-auto">
-        {/* Titre */}
+        {/* Section Title */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -48,181 +435,121 @@ const ProjectsSection: React.FC = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-5xl md:text-6xl font-bold mb-4 text-gray-900 dark:text-white">
-            {t('projects.sectionTitle')} <span className="text-coral">{t('projects.sectionTitleHighlight')}</span>
+          <h2
+            id="projects-heading"
+            className="text-5xl md:text-6xl font-bold mb-4 text-gray-900 dark:text-white"
+          >
+            {t('projects.sectionTitle')}{' '}
+            <span className="text-coral">{t('projects.sectionTitleHighlight')}</span>
           </h2>
-          <div className="h-1 w-24 bg-coral mx-auto mb-6"></div>
+          <div className="h-1 w-24 bg-coral mx-auto mb-6" />
           <p className="text-lg text-gray-600 dark:text-gray-400">
             {t('projects.subtitle')}
           </p>
         </motion.div>
 
-        {/* Filter Buttons */}
+        {/* Filter bar */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="flex flex-wrap gap-4 justify-center mb-16"
+          className="flex flex-wrap gap-3 justify-center mb-14"
+          role="tablist"
+          aria-label={language === 'en' ? 'Project filters' : language === 'ar' ? 'تصفية المشاريع' : 'Filtres de projets'}
         >
-          <motion.button
-            onClick={() => setSelectedFilter(null)}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className={`px-6 py-3 rounded-lg font-semibold transition-all ${
-              selectedFilter === null
-                ? 'bg-coral text-white shadow-lg dark:shadow-coral/20'
-                : 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
-            }`}
-          >
-            {t('projects.all')}
-          </motion.button>
-
-          {filters.map((filter) => (
-            <motion.button
-              key={filter}
-              onClick={() => setSelectedFilter(filter)}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className={`px-6 py-3 rounded-lg font-semibold transition-all ${
-                selectedFilter === filter
-                  ? 'bg-coral text-white shadow-lg dark:shadow-coral/20'
-                  : 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
-              }`}
-            >
-              {filter}
-            </motion.button>
-          ))}
+          {projectFilterCategories.map((filter) => {
+            const isActive = activeFilter === filter;
+            return (
+              <motion.button
+                key={filter}
+                onClick={() => setActiveFilter(filter)}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                role="tab"
+                aria-selected={isActive}
+                aria-controls="projects-grid"
+                aria-label={`${language === 'en' ? 'Filter' : language === 'ar' ? 'تصفية' : 'Filtrer'}: ${getFilterLabel(filter)}`}
+                className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2
+                  ${
+                    isActive
+                      ? 'bg-coral text-white shadow-lg shadow-coral/25'
+                      : 'bg-transparent text-coral dark:text-coral-light border-2 border-coral/30 dark:border-coral/40 hover:bg-coral/10 dark:hover:bg-coral/10'
+                  }`}
+              >
+                {getFilterLabel(filter)}
+              </motion.button>
+            );
+          })}
         </motion.div>
 
-        {/* Projects Grid */}
-        {loading ? (
-          <div className="text-center py-20">
-            <div className="animate-spin">
-              <div className="w-12 h-12 border-4 border-coral border-t-coral-light rounded-full mx-auto"></div>
-            </div>
-            <p className="mt-4 text-gray-600 dark:text-gray-400">{t('projects.loading')}</p>
-          </div>
-        ) : error ? (
-          <div className="text-center py-20 text-red-600">
-            <p>{error}</p>
-          </div>
-        ) : (
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
-            {filteredProjects.map((project) => {
-              const categories = getProjectCategory(project.topics, project.language);
-              return (
-                <motion.div
-                  key={project.id}
-                  variants={itemVariants}
-                  whileHover={{ y: -10 }}
-                  className="group bg-white/80 dark:bg-gray-700/80 border border-gray-200 dark:border-gray-600 rounded-lg shadow-lg hover:shadow-2xl transition-all overflow-hidden backdrop-blur-sm dark:shadow-gray-900/50"
-                >
-                  <div className="p-6 flex flex-col h-full">
-                    {/* Header */}
-                    <div className="flex items-start justify-between mb-4">
-                      <h3 className="text-lg font-bold text-gray-900 dark:text-white flex-1 line-clamp-2">
-                        {project.name}
-                      </h3>
-                      {project.stargazers_count > 0 && (
-                        <div className="flex items-center gap-1 ml-2 bg-yellow-100 px-2 py-1 rounded">
-                          <Star className="w-4 h-4 text-yellow-600" />
-                          <span className="text-sm font-bold text-yellow-600">
-                            {project.stargazers_count}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Description */}
-                    {project.description && (
-                      <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-3 flex-1">
-                        {project.description}
-                      </p>
-                    )}
-
-                    {/* Categories */}
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {categories.map((category, idx) => (
-                        <span
-                          key={idx}
-                          className="px-3 py-1 bg-coral/20 text-coral text-xs font-semibold rounded-full"
-                        >
-                          {category}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Technologies */}
-                    {project.language && (
-                      <div className="text-xs text-gray-500 dark:text-gray-400 mb-4">
-                        <span className="inline-block bg-gray-100 dark:bg-gray-600 px-2 py-1 rounded">
-                          {project.language}
-                        </span>
-                      </div>
-                    )}
-
-                    {/* Links */}
-                    <div className="flex gap-3 mt-auto">
-                      <a
-                        href={project.html_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-coral text-white rounded-lg hover:bg-coral-light transition-all font-semibold"
-                      >
-                        <Github className="w-4 h-4" />
-                        GitHub
-                      </a>
-                      <a
-                        href={project.html_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center w-10 h-10 bg-gray-100 dark:bg-gray-600 text-gray-900 dark:text-gray-100 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-500 transition-all"
-                      >
-                        <ExternalLink className="w-4 h-4" />
-                      </a>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        )}
-
-        {!loading && !error && filteredProjects.length === 0 && (
-          <div className="text-center py-20">
-            <p className="text-gray-600 dark:text-gray-400 text-lg">
-              {t('projects.noResults')}
-            </p>
-          </div>
-        )}
-
-        {/* See More on GitHub */}
-        {!loading && !error && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            viewport={{ once: true }}
-            className="text-center mt-16"
-          >
-            <a
-              href="https://github.com/IbtissamIraoui"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block px-8 py-4 bg-gray-900 dark:bg-coral text-white rounded-lg font-semibold hover:bg-gray-800 dark:hover:bg-coral-light transition-all shadow-lg hover:shadow-xl dark:shadow-coral/20"
+        {/* Projects grid */}
+        <div id="projects-grid" role="tabpanel">
+          <AnimatePresence mode="popLayout">
+            <motion.div
+              layout
+              className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
             >
-              {t('projects.viewAll')}
-            </a>
-          </motion.div>
-        )}
+              {filteredProjects.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  language={language}
+                  onOpenModal={handleOpenModal}
+                />
+              ))}
+            </motion.div>
+          </AnimatePresence>
+
+          {filteredProjects.length === 0 && (
+            <div className="text-center py-20">
+              <p className="text-gray-500 dark:text-gray-400 text-lg">
+                {t('projects.noResults')}
+              </p>
+            </div>
+          )}
+        </div>
+
+        {/* GitHub CTA banner */}
+        <motion.a
+          href="https://github.com/IbtissamIraoui"
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          whileHover={{ scale: 1.02 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          viewport={{ once: true }}
+          className="mt-14 flex items-center justify-center gap-3 px-8 py-5
+            rounded-2xl bg-gradient-to-r from-gray-900 to-gray-800 dark:from-gray-700 dark:to-gray-600
+            text-white text-lg font-semibold
+            shadow-lg hover:shadow-2xl transition-shadow duration-300
+            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2"
+          aria-label={t('projects.viewAll')}
+        >
+          <Github className="w-6 h-6" aria-hidden="true" />
+          <span>
+            {language === 'en'
+              ? 'Want to see more projects? Visit my GitHub!'
+              : language === 'ar'
+              ? 'هل تريد مشاهدة المزيد من المشاريع؟ زُر حسابي على GitHub!'
+              : 'Si vous voulez voir d\'autres projets, visitez mon GitHub !'}
+          </span>
+          <ExternalLink className="w-5 h-5 opacity-70" aria-hidden="true" />
+        </motion.a>
       </div>
+
+      {/* Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <ProjectModal
+            project={selectedProject}
+            language={language}
+            onClose={handleCloseModal}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 };
