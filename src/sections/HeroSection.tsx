@@ -14,10 +14,10 @@ import { useLanguage } from '../contexts';
 /*  Données à personnaliser                                                    */
 /* -------------------------------------------------------------------------- */
 
-// [À COMPLÉTER] : ajoute l'URL de ton LinkedIn. Tant qu'elle est vide, l'icône est masquée.
-const LINKEDIN_URL = 'https://www.linkedin.com/in/ibtissam-ira';
-const GITHUB_URL = 'https://github.com/IbtissamIraoui';
-const EMAIL = 'iraouiibtissam05@gmail.com';
+// Les liens viennent de config.ts (source unique). Un lien vide masque l'icône.
+const LINKEDIN_URL = config.socials.linkedin;
+const GITHUB_URL = config.socials.github;
+const EMAIL = config.email;
 
 // Un seul CV = simple bouton. Plusieurs CV = menu déroulant automatique.
 // Exemple : { label: 'Full Stack', href: '/CV_Full_Stack.pdf' }, { label: 'IA', href: '/CV_IA.pdf' }

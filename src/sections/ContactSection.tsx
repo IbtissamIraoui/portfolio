@@ -68,7 +68,7 @@ const ContactSection: React.FC = () => {
     {
       icon: Linkedin,
       label: 'LinkedIn',
-      value: 'linkedin.com/in/ibtissam-iraoui',
+      value: config.socials.linkedin.replace(/^https?:\/\/(www\.)?/, ''),
       href: config.socials.linkedin,
     },
     {

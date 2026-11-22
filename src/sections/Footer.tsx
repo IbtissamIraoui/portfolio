@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Heart, Github, Linkedin, Mail } from 'lucide-react';
+import { config } from '../config';
 import { useLanguage } from '../contexts';
 
 const Footer: React.FC = () => {
@@ -10,17 +11,17 @@ const Footer: React.FC = () => {
   const socialLinks = [
     {
       icon: Github,
-      href: 'https://github.com/IbtissamIraoui',
+      href: config.socials.github,
       label: 'GitHub',
     },
     {
       icon: Linkedin,
-      href: 'https://linkedin.com/in/ibtissam-iraoui',
+      href: config.socials.linkedin,
       label: 'LinkedIn',
     },
     {
       icon: Mail,
-      href: 'mailto:iraouiibtissam05@gmail.com',
+      href: `mailto:${config.email}`,
       label: 'Email',
     },
   ];
