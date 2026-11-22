@@ -173,7 +173,7 @@ const CertificationsSection: React.FC = () => {
     <section
       id="certifications"
       aria-labelledby="certifications-heading"
-      className="py-20 px-4 bg-gradient-to-b from-cream dark:from-gray-900 to-white dark:to-gray-800 transition-colors duration-300"
+      className="py-24 px-4 bg-gradient-to-b from-cream dark:from-gray-900 to-white dark:to-gray-800 transition-colors duration-300"
     >
       <div className="max-w-6xl mx-auto">
         {/* Titre */}
@@ -188,14 +188,16 @@ const CertificationsSection: React.FC = () => {
               })}
           className="text-center mb-16"
         >
+          <p dir="ltr" className="mb-3 font-mono text-sm text-mint-strong dark:text-mint">
+            <span className="text-coral-strong dark:text-coral">&gt;</span> certifications
+          </p>
           <h2
             id="certifications-heading"
-            className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4 text-gray-900 dark:text-white"
+            className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-5 text-gray-900 dark:text-white"
           >
             {t('education.certificatesTitle')}{' '}
             <span className="text-coral">{t('education.certificatesTitleHighlight')}</span>
           </h2>
-          <div className="h-1 w-24 bg-coral mx-auto rounded-full" aria-hidden="true" />
         </motion.div>
 
         {/* Grille à 2 colonnes */}

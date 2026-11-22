@@ -25,7 +25,7 @@ const EducationSection: React.FC = () => {
   };
 
   return (
-    <section id="education" className="py-20 px-4 bg-gradient-to-b from-white dark:from-gray-900 to-cream dark:to-gray-800 transition-colors duration-300">
+    <section id="education" className="py-24 px-4 bg-gradient-to-b from-white dark:from-gray-900 to-cream dark:to-gray-800 transition-colors duration-300">
       <div className="max-w-6xl mx-auto">
         {/* Titre */}
         <motion.div
@@ -35,10 +35,12 @@ const EducationSection: React.FC = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-5xl md:text-6xl font-bold mb-4 text-gray-900 dark:text-white">
+          <p dir="ltr" className="mb-3 font-mono text-sm text-mint-strong dark:text-mint">
+            <span className="text-coral-strong dark:text-coral">&gt;</span> education
+          </p>
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-5 text-gray-900 dark:text-white">
             {t('education.sectionTitle')} <span className="text-coral">{t('education.sectionTitleHighlight')}</span>
           </h2>
-          <div className="h-1 w-24 bg-coral mx-auto"></div>
         </motion.div>
 
         {/* Education Timeline */}
@@ -66,11 +68,11 @@ const EducationSection: React.FC = () => {
                 <div className={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'}`}>
                   <motion.div
                     whileHover={{ y: -5 }}
-                    className="bg-white/80 dark:bg-gray-700/80 p-8 rounded-lg shadow-lg hover:shadow-xl transition-all backdrop-blur-sm border border-coral/20 dark:border-coral/10"
+                    className="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-sm hover:shadow-2xl hover:shadow-coral/10 transition-all border border-gray-200 dark:border-gray-700 hover:border-coral/70"
                   >
                     <div className="flex items-center gap-3 mb-3">
                       <span className="text-3xl">🎓</span>
-                      <span className="text-sm font-bold text-coral uppercase">
+                      <span dir="ltr" className="font-mono text-sm font-bold text-coral-strong dark:text-coral">
                         {edu.year}
                       </span>
                     </div>
@@ -108,7 +110,7 @@ const EducationSection: React.FC = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h3 className="text-4xl font-bold mb-12 text-center text-gray-900 dark:text-white">
+          <h3 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-12 text-center text-gray-900 dark:text-white">
             <span className="text-coral">{t('education.languagesTitle')}</span>
           </h3>
 
@@ -123,7 +125,7 @@ const EducationSection: React.FC = () => {
               <motion.div
                 key={index}
                 variants={itemVariants}
-                className="bg-white/80 dark:bg-gray-700/80 p-6 rounded-lg shadow-lg backdrop-blur-sm border border-mint/30 dark:border-mint/10"
+                className="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700"
               >
                 <div className="flex justify-between items-center mb-4">
                   <h4 className="text-lg font-bold text-gray-900 dark:text-white">{lang.name}</h4>
@@ -135,7 +137,7 @@ const EducationSection: React.FC = () => {
                 </div>
 
                 {/* Language Level Bar */}
-                <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
                   <motion.div
                     initial={{ width: 0 }}
                     whileInView={{ width: `${lang.level}%` }}

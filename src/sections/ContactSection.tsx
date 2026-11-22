@@ -68,7 +68,7 @@ const ContactSection: React.FC = () => {
     {
       icon: Linkedin,
       label: 'LinkedIn',
-      value: 'linkedin.com/in/ibtissam-iraoui',
+      value: config.socials.linkedin.replace(/^https?:\/\/(www\.)?/, ''),
       href: config.socials.linkedin,
     },
     {
@@ -80,7 +80,7 @@ const ContactSection: React.FC = () => {
   ];
 
   return (
-    <section id="contact" className="py-20 px-4 bg-white dark:bg-gray-900 transition-colors duration-300">
+    <section id="contact" className="py-24 px-4 bg-white dark:bg-gray-900 transition-colors duration-300">
       <div className="max-w-6xl mx-auto">
         {/* Titre */}
         <motion.div
@@ -90,10 +90,12 @@ const ContactSection: React.FC = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-5xl md:text-6xl font-bold mb-4 text-gray-900 dark:text-white">
+          <p dir="ltr" className="mb-3 font-mono text-sm text-mint-strong dark:text-mint">
+            <span className="text-coral-strong dark:text-coral">&gt;</span> contact
+          </p>
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-5 text-gray-900 dark:text-white">
             {t('contact.sectionTitle')} <span className="text-coral">{t('contact.sectionTitleHighlight')}</span>
           </h2>
-          <div className="h-1 w-24 bg-coral mx-auto mb-6"></div>
           <p className="text-lg text-gray-600 dark:text-gray-400">
             {t('contact.subtitle')}
           </p>
@@ -121,9 +123,9 @@ const ContactSection: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     whileHover={{ x: 10 }}
-                    className="flex items-start gap-4 p-6 bg-cream dark:bg-gray-800 rounded-lg hover:shadow-lg transition-all border border-coral/20 dark:border-coral/10"
+                    className="flex items-start gap-4 p-6 bg-white dark:bg-gray-900 rounded-2xl hover:shadow-xl hover:shadow-coral/10 transition-all border border-gray-200 dark:border-gray-700 hover:border-coral/70"
                   >
-                    <div className="p-4 bg-coral text-white rounded-lg">
+                    <div className="p-4 bg-coral text-gray-900 rounded-xl">
                       <Icon className="w-6 h-6" />
                     </div>
                     <div>
@@ -143,7 +145,7 @@ const ContactSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
               viewport={{ once: true }}
-              className="mt-12 bg-gradient-to-r from-coral/10 to-mint/10 dark:from-coral/5 dark:to-mint/5 p-8 rounded-lg border border-coral/20 dark:border-coral/10"
+              className="mt-12 bg-gray-50 dark:bg-gray-800 p-8 rounded-2xl border border-gray-200 dark:border-gray-700"
             >
               <h4 className="font-bold text-gray-900 dark:text-white mb-4">
                 {t('contact.collaborationTitle')}
@@ -232,7 +234,7 @@ const ContactSection: React.FC = () => {
                   ? 'bg-green-500 text-white'
                   : status === 'error'
                   ? 'bg-red-500 text-white'
-                  : 'bg-coral text-white hover:bg-coral-light'
+                  : 'bg-coral text-gray-900 hover:bg-coral-light'
               }`}
               disabled={status === 'sending' || status === 'success'}
             >

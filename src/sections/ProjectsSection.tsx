@@ -1,6 +1,14 @@
 import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import {
+  motion,
+  AnimatePresence,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import { Github, ExternalLink, Code2, X, Briefcase, GraduationCap } from 'lucide-react';
+import { config } from '../config';
 import { projectsData, projectFilterCategories, type Project } from '../data/projects';
 import { useLanguage, type Language } from '../contexts';
 
@@ -266,6 +274,26 @@ const ProjectCard: React.FC<{
   onOpenModal: (project: Project) => void;
 }> = ({ project, language, onOpenModal }) => {
   const isPro = project.category.includes('Full-Stack');
+  const reduce = !!useReducedMotion();
+
+  /* Inclinaison 3D qui suit le pointeur sur la carte */
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const sx = useSpring(px, { stiffness: 150, damping: 18, mass: 0.4 });
+  const sy = useSpring(py, { stiffness: 150, damping: 18, mass: 0.4 });
+  const rotateY = useTransform(sx, (v) => v * 10);
+  const rotateX = useTransform(sy, (v) => v * -10);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (reduce || e.pointerType === 'touch') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - rect.left) / rect.width - 0.5);
+    py.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+  const resetPointer = () => {
+    px.set(0);
+    py.set(0);
+  };
 
   return (
     <motion.article
@@ -274,11 +302,15 @@ const ProjectCard: React.FC<{
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.4, ease: 'easeOut' }}
-      whileHover={{ y: -6 }}
-      className="group flex flex-col bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm
+      whileHover={reduce ? undefined : { y: -6 }}
+      style={reduce ? undefined : { rotateX, rotateY, transformPerspective: 900 }}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetPointer}
+      className="group flex flex-col bg-white dark:bg-gray-900
         rounded-2xl border border-gray-200 dark:border-gray-700
-        shadow-sm hover:shadow-xl dark:hover:shadow-gray-900/40
-        overflow-hidden transition-shadow duration-300 cursor-pointer
+        hover:border-coral/70 dark:hover:border-coral/60
+        shadow-sm hover:shadow-2xl hover:shadow-coral/10 dark:hover:shadow-black/40
+        overflow-hidden transition-[box-shadow,border-color] duration-300 cursor-pointer
         focus-within:ring-2 focus-within:ring-coral"
       onClick={() => onOpenModal(project)}
       onKeyDown={(e) => {
@@ -340,13 +372,14 @@ const ProjectCard: React.FC<{
         </p>
 
         {/* Technology pills */}
-        <div className="flex flex-wrap gap-2 mb-5">
+        <div className="flex flex-wrap gap-2 mb-5" dir="ltr">
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="px-2.5 py-1 rounded-full bg-coral/10 dark:bg-coral/20
-                text-coral dark:text-coral-light
-                text-xs font-semibold uppercase tracking-wide"
+              className="px-2.5 py-1 rounded-md border border-gray-200 dark:border-gray-700
+                bg-gray-50 dark:bg-gray-800
+                text-mint-strong dark:text-mint
+                font-mono text-xs font-medium"
             >
               {tech}
             </span>
@@ -423,7 +456,7 @@ const ProjectsSection: React.FC = () => {
   return (
     <section
       id="projects"
-      className="py-20 px-4 bg-white dark:bg-gray-800 transition-colors duration-300"
+      className="py-24 px-4 bg-white dark:bg-gray-800 transition-colors duration-300"
       aria-labelledby="projects-heading"
     >
       <div className="max-w-6xl mx-auto">
@@ -433,17 +466,19 @@ const ProjectsSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-14"
         >
+          <p dir="ltr" className="mb-3 font-mono text-sm text-mint-strong dark:text-mint">
+            <span className="text-coral-strong dark:text-coral">&gt;</span> projects
+          </p>
           <h2
             id="projects-heading"
-            className="text-5xl md:text-6xl font-bold mb-4 text-gray-900 dark:text-white"
+            className="text-4xl md:text-6xl font-extrabold tracking-tight mb-5 text-gray-900 dark:text-white"
           >
             {t('projects.sectionTitle')}{' '}
             <span className="text-coral">{t('projects.sectionTitleHighlight')}</span>
           </h2>
-          <div className="h-1 w-24 bg-coral mx-auto mb-6" />
-          <p className="text-lg text-gray-600 dark:text-gray-400">
+          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
             {t('projects.subtitle')}
           </p>
         </motion.div>
@@ -474,8 +509,8 @@ const ProjectsSection: React.FC = () => {
                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2
                   ${
                     isActive
-                      ? 'bg-coral text-white shadow-lg shadow-coral/25'
-                      : 'bg-transparent text-coral dark:text-coral-light border-2 border-coral/30 dark:border-coral/40 hover:bg-coral/10 dark:hover:bg-coral/10'
+                      ? 'bg-coral text-gray-900 shadow-lg shadow-coral/25'
+                      : 'bg-transparent text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 hover:border-coral hover:text-coral-strong dark:hover:text-coral'
                   }`}
               >
                 {getFilterLabel(filter)}
@@ -513,7 +548,7 @@ const ProjectsSection: React.FC = () => {
 
         {/* GitHub CTA banner */}
         <motion.a
-          href="https://github.com/IbtissamIraoui"
+          href={config.socials.github}
           target="_blank"
           rel="noopener noreferrer"
           initial={{ opacity: 0, y: 20 }}

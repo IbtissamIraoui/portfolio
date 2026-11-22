@@ -34,19 +34,21 @@ const ExperienceSection: React.FC = () => {
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="py-20 px-4 bg-cream dark:bg-gray-800 transition-colors duration-300"
+      className="py-24 px-4 bg-cream dark:bg-gray-800 transition-colors duration-300"
     >
       <div className="max-w-5xl mx-auto">
         {/* Titre */}
         <motion.div {...fadeUp()} className="text-center mb-16">
+          <p dir="ltr" className="mb-3 font-mono text-sm text-mint-strong dark:text-mint">
+            <span className="text-coral-strong dark:text-coral">&gt;</span> experience
+          </p>
           <h2
             id="experience-title"
-            className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4 text-gray-900 dark:text-white"
+            className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-5 text-gray-900 dark:text-white"
           >
             {t('experience.sectionTitle')}{' '}
             <span className="text-coral">{t('experience.sectionTitleHighlight')}</span>
           </h2>
-          <div className="h-1 w-24 bg-coral mx-auto mb-6 rounded-full" aria-hidden="true"></div>
           <p className="text-lg text-gray-600 dark:text-gray-400">{t('experience.subtitle')}</p>
         </motion.div>
 
@@ -81,7 +83,7 @@ const ExperienceSection: React.FC = () => {
                 {/* Carte */}
                 <motion.article
                   whileHover={reduce ? undefined : { y: -4 }}
-                  className="group rounded-2xl border border-coral/15 dark:border-gray-600 bg-white/70 dark:bg-gray-700/60 backdrop-blur-sm p-6 md:p-8 shadow-md hover:shadow-xl hover:border-coral/40 transition-all"
+                  className="group rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 md:p-8 shadow-sm hover:shadow-2xl hover:shadow-coral/10 hover:border-coral/70 transition-all"
                 >
                   {/* En-tête : titre + entreprise à gauche, date à droite */}
                   <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
@@ -96,7 +98,7 @@ const ExperienceSection: React.FC = () => {
                       </p>
                     </div>
 
-                    <span className="shrink-0 self-start italic text-sm px-4 py-1.5 rounded-full border border-coral/30 bg-coral/10 dark:bg-coral/15 text-gray-700 dark:text-gray-200 whitespace-nowrap">
+                    <span className="shrink-0 self-start font-mono text-xs px-3 py-1.5 rounded-md border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-200 whitespace-nowrap">
                       {exp.period}
                     </span>
                   </header>
@@ -128,7 +130,7 @@ const ExperienceSection: React.FC = () => {
                       {exp.technologies.map((tech) => (
                         <li
                           key={tech}
-                          className="px-3 py-1 text-xs font-medium rounded-full border border-mint/60 bg-mint/25 dark:bg-mint/10 text-gray-700 dark:text-mint"
+                          className="px-2.5 py-1 font-mono text-xs font-medium rounded-md border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-mint-strong dark:text-mint"
                         >
                           {tech}
                         </li>

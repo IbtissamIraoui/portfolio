@@ -15,8 +15,7 @@ export const config = {
   // Réseaux sociaux
   socials: {
     github: 'https://github.com/IbtissamIraoui',
-    linkedin: 'https://linkedin.com/in/ibtissam-iraoui', // À remplacer
-    twitter: 'https://twitter.com', // Optionnel
+    linkedin: 'https://www.linkedin.com/in/ibtissam-ira', // Source unique : vérifie que c'est bien ton URL
     email: 'mailto:iraouiibtissam05@gmail.com',
   },
 
@@ -29,7 +28,7 @@ export const config = {
 
   // Web3Forms - Clé API pour le formulaire de contact
   // Obtenir une clé gratuite sur https://web3forms.com/
-  web3formsKey: 'YOUR_WEB3FORMS_KEY', // ← Remplacer par votre clé
+  web3formsKey: '1ba3dd19-0cd9-4c56-82be-c1d17c0045ca', // Clé publique (utilisable côté client)
 
   // Couleurs
   colors: {

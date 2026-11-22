@@ -14,10 +14,10 @@ import { useLanguage } from '../contexts';
 /*  Données à personnaliser                                                    */
 /* -------------------------------------------------------------------------- */
 
-// [À COMPLÉTER] : ajoute l'URL de ton LinkedIn. Tant qu'elle est vide, l'icône est masquée.
-const LINKEDIN_URL = 'https://www.linkedin.com/in/ibtissam-ira';
-const GITHUB_URL = 'https://github.com/IbtissamIraoui';
-const EMAIL = 'iraouiibtissam05@gmail.com';
+// Les liens viennent de config.ts (source unique). Un lien vide masque l'icône.
+const LINKEDIN_URL = config.socials.linkedin;
+const GITHUB_URL = config.socials.github;
+const EMAIL = config.email;
 
 // Un seul CV = simple bouton. Plusieurs CV = menu déroulant automatique.
 // Exemple : { label: 'Full Stack', href: '/CV_Full_Stack.pdf' }, { label: 'IA', href: '/CV_IA.pdf' }
@@ -44,29 +44,6 @@ const socials = [
   { label: 'GitHub', href: GITHUB_URL, Icon: GithubIcon, external: true },
   { label: 'Email', href: `mailto:${EMAIL}`, Icon: Mail, external: false },
 ].filter((s) => s.href);
-
-/* -------------------------------------------------------------------------- */
-/*  Données des animations d'arrière-plan                                      */
-/* -------------------------------------------------------------------------- */
-
-// Particules qui montent lentement (valeurs fixes : rendu identique à chaque chargement)
-const particles = Array.from({ length: 16 }, (_, i) => ({
-  left: `${(i * 37 + 7) % 100}%`,
-  size: 4 + (i % 4) * 3,
-  duration: 14 + (i % 5) * 3,
-  delay: (i % 8) * 1.4,
-  color: i % 3 === 0 ? 'bg-mint/70' : i % 3 === 1 ? 'bg-coral/50' : 'bg-coral-light/70',
-}));
-
-// Symboles de code qui flottent doucement
-const codeTokens = [
-  { text: '</>', top: '16%', left: '7%', duration: 9, delay: 0 },
-  { text: '{ }', top: '30%', left: '88%', duration: 11, delay: 1 },
-  { text: 'AI', top: '68%', left: '9%', duration: 10, delay: 2 },
-  { text: 'SQL', top: '74%', left: '86%', duration: 12, delay: 0.5 },
-  { text: '01', top: '12%', left: '78%', duration: 8, delay: 1.5 },
-  { text: '#', top: '52%', left: '4%', duration: 13, delay: 3 },
-];
 
 /* -------------------------------------------------------------------------- */
 /*  Bouton CV (simple ou menu déroulant)                                       */
@@ -156,12 +133,53 @@ const CvButton: React.FC<CvButtonProps> = ({ options, label }) => {
 };
 
 /* -------------------------------------------------------------------------- */
+/*  Mots-clés qui défilent (neutres : identiques dans les 3 langues)           */
+/* -------------------------------------------------------------------------- */
+
+const rotatingWords = ['React', 'Spring Boot', 'Angular', 'RAG & LLM', 'Réseaux'];
+
+const useTypewriter = (words: string[], enabled: boolean) => {
+  const [text, setText] = useState(enabled ? '' : words[0]);
+
+  useEffect(() => {
+    if (!enabled) return;
+    let wordIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    let timer: ReturnType<typeof setTimeout>;
+
+    const tick = () => {
+      const word = words[wordIndex];
+      charIndex += deleting ? -1 : 1;
+      setText(word.slice(0, charIndex));
+
+      let delay = deleting ? 45 : 85;
+      if (!deleting && charIndex === word.length) {
+        deleting = true;
+        delay = 1500;
+      } else if (deleting && charIndex === 0) {
+        deleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        delay = 350;
+      }
+      timer = setTimeout(tick, delay);
+    };
+
+    timer = setTimeout(tick, 600);
+    return () => clearTimeout(timer);
+  }, [words, enabled]);
+
+  return text;
+};
+
+/* -------------------------------------------------------------------------- */
 /*  Hero                                                                       */
 /* -------------------------------------------------------------------------- */
 
 const HeroSection: React.FC = () => {
   const { t } = useLanguage();
   const reduce = !!useReducedMotion();
+  const typed = useTypewriter(rotatingWords, !reduce);
 
   const scrollToId = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
@@ -172,12 +190,14 @@ const HeroSection: React.FC = () => {
 
   const [firstName, ...restName] = config.name.split(' ');
 
-  /* ---- Position du pointeur (souris ou doigt), normalisée de -0.5 à 0.5 ---- */
+  /* ---- Position du pointeur normalisée de -0.5 à 0.5 (inclinaison 3D de la photo) ---- */
   const px = useMotionValue(0);
   const py = useMotionValue(0);
-  const spring = { stiffness: 60, damping: 20, mass: 0.5 };
+  const spring = { stiffness: 120, damping: 18, mass: 0.4 };
   const sx = useSpring(px, spring);
   const sy = useSpring(py, spring);
+  const rotateY = useTransform(sx, (v) => v * 14);
+  const rotateX = useTransform(sy, (v) => v * -14);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     if (reduce) return;
@@ -185,120 +205,50 @@ const HeroSection: React.FC = () => {
     px.set((e.clientX - rect.left) / rect.width - 0.5);
     py.set((e.clientY - rect.top) / rect.height - 0.5);
   };
+  const resetPointer = () => {
+    px.set(0);
+    py.set(0);
+  };
 
-  // Parallaxe des blobs (chacun bouge à une vitesse différente)
-  const blobAX = useTransform(sx, (v) => v * 80);
-  const blobAY = useTransform(sy, (v) => v * 60);
-  const blobBX = useTransform(sx, (v) => v * -60);
-  const blobBY = useTransform(sy, (v) => v * -40);
-  const blobCX = useTransform(sx, (v) => v * 110);
-  const blobCY = useTransform(sy, (v) => v * -80);
-
-  // Halo lumineux qui suit le pointeur
-  const spotX = useTransform(sx, (v) => `${(v + 0.5) * 100}%`);
-  const spotY = useTransform(sy, (v) => `${(v + 0.5) * 100}%`);
-
-  /* ---- Animations d'entrée du contenu ---- */
+  /* ---- Animations d'entrée ---- */
   const container = reduce
     ? { hidden: { opacity: 1 }, show: { opacity: 1 } }
     : {
         hidden: { opacity: 0 },
-        show: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
+        show: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
       };
   const item = reduce
     ? { hidden: { opacity: 1, y: 0 }, show: { opacity: 1, y: 0 } }
     : {
         hidden: { opacity: 0, y: 24 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.7 } },
+        show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut' as const } },
       };
 
   return (
     <section
       id="home"
       onPointerMove={handlePointerMove}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-16 bg-gradient-to-b from-cream dark:from-gray-900 via-cream dark:via-gray-900 to-coral-light/20 dark:to-gray-800/50 transition-colors duration-300"
+      onPointerLeave={resetPointer}
+      className="relative min-h-screen flex items-center overflow-hidden pt-28 pb-20 bg-cream dark:bg-gray-900 transition-colors duration-300"
     >
-      {/* ===================== ARRIÈRE-PLAN ANIMÉ ===================== */}
-      <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* 1. Grille qui défile, estompée vers les bords */}
-        <motion.div
-          className="absolute inset-0 opacity-60 dark:opacity-40"
+      {/* ===================== ARRIÈRE-PLAN SOBRE ===================== */}
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+        {/* Grille de points, estompée vers les bords */}
+        <div
+          className="absolute inset-0 opacity-70 dark:opacity-40"
           style={{
-            backgroundImage:
-              'linear-gradient(rgba(255,164,164,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(255,164,164,0.18) 1px, transparent 1px)',
-            backgroundSize: '48px 48px',
-            maskImage: 'radial-gradient(ellipse at center, black 25%, transparent 75%)',
-            WebkitMaskImage: 'radial-gradient(ellipse at center, black 25%, transparent 75%)',
+            backgroundImage: 'radial-gradient(rgba(255,164,164,0.55) 1.2px, transparent 1.2px)',
+            backgroundSize: '28px 28px',
+            maskImage: 'radial-gradient(ellipse at 70% 45%, black 10%, transparent 65%)',
+            WebkitMaskImage: 'radial-gradient(ellipse at 70% 45%, black 10%, transparent 65%)',
           }}
-          animate={reduce ? undefined : { backgroundPosition: ['0px 0px', '48px 48px'] }}
-          transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
         />
-
-        {/* 2. Blobs flous : parallaxe (externe) + flottement (interne) */}
-        <motion.div style={{ x: blobAX, y: blobAY }} className="absolute top-16 right-[12%]">
-          <motion.div
-            className="w-96 h-96 rounded-full bg-mint/30 dark:bg-mint/15 blur-3xl"
-            animate={reduce ? undefined : { x: [0, 40, 0], y: [0, 30, 0], scale: [1, 1.1, 1] }}
-            transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-          />
-        </motion.div>
-        <motion.div style={{ x: blobBX, y: blobBY }} className="absolute bottom-16 left-[10%]">
-          <motion.div
-            className="w-80 h-80 rounded-full bg-coral/20 dark:bg-coral/10 blur-3xl"
-            animate={reduce ? undefined : { x: [0, -40, 0], y: [0, -30, 0], scale: [1, 1.15, 1] }}
-            transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-          />
-        </motion.div>
-        <motion.div style={{ x: blobCX, y: blobCY }} className="absolute top-1/3 left-1/3">
-          <motion.div
-            className="w-56 h-56 rounded-full bg-coral-light/30 dark:bg-coral-light/10 blur-3xl"
-            animate={reduce ? undefined : { x: [0, 30, -20, 0], y: [0, -20, 20, 0] }}
-            transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }}
-          />
-        </motion.div>
-
-        {/* 3. Halo qui suit le pointeur */}
-        {!reduce && (
-          <motion.div
-            className="absolute w-[480px] h-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-            style={{
-              left: spotX,
-              top: spotY,
-              background:
-                'radial-gradient(circle, rgba(255,164,164,0.22) 0%, rgba(186,223,219,0.10) 40%, transparent 70%)',
-            }}
-          />
-        )}
-
-        {/* 4. Symboles de code flottants */}
-        {codeTokens.map((tok) => (
-          <motion.span
-            key={tok.text}
-            className="absolute font-mono text-xl md:text-3xl font-bold text-coral/30 dark:text-coral/25 select-none"
-            style={{ top: tok.top, left: tok.left }}
-            animate={
-              reduce
-                ? undefined
-                : { y: [0, -24, 0], rotate: [-6, 6, -6], opacity: [0.35, 0.8, 0.35] }
-            }
-            transition={{ duration: tok.duration, delay: tok.delay, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            {tok.text}
-          </motion.span>
-        ))}
-
-        {/* 5. Particules qui montent */}
-        {!reduce &&
-          particles.map((p, i) => (
-            <motion.span
-              key={i}
-              className={`absolute bottom-0 rounded-full ${p.color}`}
-              style={{ left: p.left, width: p.size, height: p.size }}
-              initial={{ y: 0, opacity: 0 }}
-              animate={{ y: '-105vh', opacity: [0, 0.9, 0.9, 0] }}
-              transition={{ duration: p.duration, delay: p.delay, repeat: Infinity, ease: 'linear' }}
-            />
-          ))}
+        {/* Une seule lueur douce derrière la photo */}
+        <motion.div
+          className="absolute top-1/4 right-[8%] h-[28rem] w-[28rem] rounded-full bg-mint/40 dark:bg-mint/10 blur-3xl"
+          animate={reduce ? undefined : { scale: [1, 1.08, 1], opacity: [0.8, 1, 0.8] }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+        />
       </div>
 
       {/* ===================== CONTENU ===================== */}
@@ -306,122 +256,153 @@ const HeroSection: React.FC = () => {
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative z-10 text-center px-4 max-w-4xl mx-auto"
+        className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 px-6 lg:grid-cols-[1.25fr_1fr]"
       >
-        {/* Photo avec anneau lumineux rotatif */}
-        <motion.div variants={item} className="relative mx-auto mb-8 h-36 w-36 md:h-40 md:w-40">
-          <motion.div
-            aria-hidden="true"
-            className="absolute -inset-4 rounded-full bg-coral/30 dark:bg-coral/20 blur-2xl"
-            animate={reduce ? undefined : { scale: [1, 1.15, 1], opacity: [0.6, 1, 0.6] }}
-            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-          />
-          <motion.div
-            aria-hidden="true"
-            className="absolute -inset-1.5 rounded-full"
-            style={{ background: 'conic-gradient(from 0deg, #FFA4A4, #BADFDB, #FFA4A4)' }}
-            animate={reduce ? undefined : { rotate: 360 }}
-            transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-          />
-          <div className="relative h-full w-full rounded-full overflow-hidden border-4 border-cream dark:border-gray-900 shadow-2xl">
-            <img src={imageSrc} alt={config.name} className="h-full w-full object-cover" />
-          </div>
-        </motion.div>
-
-        {/* Badge de disponibilité */}
-        <motion.div variants={item} className="mb-6 flex justify-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-coral/30 bg-white/60 dark:bg-gray-800/60 backdrop-blur px-4 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-200">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-coral opacity-75 animate-ping motion-reduce:animate-none" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-coral" />
+        {/* ---------- Texte ---------- */}
+        <div className="text-center lg:text-start order-2 lg:order-1">
+          <motion.div variants={item} className="mb-6 flex justify-center lg:justify-start">
+            <span className="inline-flex items-center gap-2 rounded-full border border-coral/30 bg-white/60 dark:bg-gray-800/60 backdrop-blur px-4 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-200">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-coral opacity-75 animate-ping motion-reduce:animate-none" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-coral" />
+              </span>
+              {t('hero.available')}
             </span>
-            {t('hero.available')}
-          </span>
-        </motion.div>
+          </motion.div>
 
-        {/* Nom */}
-        <motion.h1
-          variants={item}
-          className="text-5xl sm:text-6xl md:text-7xl font-bold mb-4 text-gray-900 dark:text-white tracking-tight"
-        >
-          {firstName} <span className="text-coral">{restName.join(' ')}</span>
-        </motion.h1>
+          {/* Ligne façon terminal */}
+          <motion.p
+            variants={item}
+            dir="ltr"
+            className="mb-3 font-mono text-sm md:text-base text-mint-strong dark:text-mint"
+          >
+            <span className="text-coral-strong dark:text-coral">&gt;</span> stack:{' '}
+            <span className="font-semibold">{typed}</span>
+            {!reduce && <span className="ml-0.5 inline-block w-2 animate-pulse">_</span>}
+          </motion.p>
 
-        {/* Titre en dégradé aux couleurs de la palette */}
-        <motion.h2
-          variants={item}
-          className="text-2xl md:text-3xl font-semibold mb-6 bg-gradient-to-r from-coral to-coral-light dark:from-coral dark:via-coral-light dark:to-mint bg-clip-text text-transparent"
-        >
-          {t('hero.title')}
-        </motion.h2>
+          <motion.h1
+            variants={item}
+            className="text-5xl sm:text-6xl lg:text-7xl font-extrabold mb-5 text-gray-900 dark:text-white tracking-tight leading-[1.05]"
+          >
+            {firstName}
+            <br />
+            <span className="text-coral">{restName.join(' ')}</span>
+          </motion.h1>
 
-        {/* Accroche */}
-        <motion.p
-          variants={item}
-          className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed mb-10"
-        >
-          {t('hero.subtitle')}
-        </motion.p>
+          <motion.h2
+            variants={item}
+            className="text-xl md:text-2xl font-semibold mb-5 text-gray-800 dark:text-gray-100"
+          >
+            {t('hero.title')}
+          </motion.h2>
 
-        {/* Boutons */}
+          <motion.p
+            variants={item}
+            className="text-base md:text-lg text-gray-600 dark:text-gray-400 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-9"
+          >
+            {t('hero.subtitle')}
+          </motion.p>
+
+          <motion.div
+            variants={item}
+            className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-4 mb-9"
+          >
+            <motion.button
+              type="button"
+              onClick={() => scrollToId('contact')}
+              whileHover={reduce ? undefined : { scale: 1.04 }}
+              whileTap={reduce ? undefined : { scale: 0.96 }}
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-semibold bg-coral text-gray-900 shadow-lg shadow-coral/30 hover:bg-coral-light hover:shadow-xl transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-coral/40"
+            >
+              {t('hero.contactCta')}
+              <ArrowRight className="w-5 h-5 rtl:rotate-180" aria-hidden="true" />
+            </motion.button>
+
+            <CvButton options={cvOptions} label={t('hero.cta')} />
+
+            <button
+              type="button"
+              onClick={() => scrollToId('projects')}
+              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full font-semibold text-gray-700 dark:text-gray-200 hover:text-coral dark:hover:text-coral transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-coral/40"
+            >
+              <Rocket className="w-5 h-5" aria-hidden="true" />
+              {t('projects.title')}
+            </button>
+          </motion.div>
+
+          <motion.ul variants={item} className="flex items-center justify-center lg:justify-start gap-3">
+            {socials.map(({ label, href, Icon, external }) => (
+              <li key={label}>
+                <motion.a
+                  href={href}
+                  aria-label={label}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  whileHover={reduce ? undefined : { y: -4, scale: 1.08 }}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-coral/30 bg-white/60 dark:bg-gray-800/60 backdrop-blur text-gray-800 dark:text-white hover:bg-coral hover:text-white hover:border-coral transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-coral/40"
+                >
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </motion.a>
+              </li>
+            ))}
+          </motion.ul>
+        </div>
+
+        {/* ---------- Photo (inclinaison 3D au survol) ---------- */}
         <motion.div
           variants={item}
-          className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 mb-10"
+          className="order-1 lg:order-2 flex justify-center"
+          style={{ perspective: 900 }}
         >
-          <motion.button
-            type="button"
-            onClick={() => scrollToId('contact')}
-            whileHover={reduce ? undefined : { scale: 1.05 }}
-            whileTap={reduce ? undefined : { scale: 0.96 }}
-            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-semibold bg-coral text-white shadow-lg shadow-coral/30 hover:bg-coral-light hover:shadow-xl transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-coral/40"
+          <motion.div
+            style={reduce ? undefined : { rotateX, rotateY, transformStyle: 'preserve-3d' }}
+            className="relative h-64 w-64 sm:h-72 sm:w-72 lg:h-96 lg:w-96"
           >
-            {t('hero.contactCta')}
-            <ArrowRight className="w-5 h-5 rtl:rotate-180" aria-hidden="true" />
-          </motion.button>
+            {/* Cadre décalé */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] border-2 border-coral/60"
+            />
+            <div className="relative h-full w-full overflow-hidden rounded-[2rem] bg-white dark:bg-gray-800 shadow-2xl ring-1 ring-black/5 dark:ring-white/10">
+              <img src={imageSrc} alt={config.name} className="h-full w-full object-cover" />
+            </div>
 
-          <CvButton options={cvOptions} label={t('hero.cta')} />
-
-          <button
-            type="button"
-            onClick={() => scrollToId('projects')}
-            className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full font-semibold text-gray-700 dark:text-gray-200 hover:text-coral dark:hover:text-coral transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-coral/40"
-          >
-            <Rocket className="w-5 h-5" aria-hidden="true" />
-            {t('projects.title')}
-          </button>
-        </motion.div>
-
-        {/* Réseaux */}
-        <motion.ul variants={item} className="flex items-center justify-center gap-4">
-          {socials.map(({ label, href, Icon, external }) => (
-            <li key={label}>
-              <motion.a
-                href={href}
-                aria-label={label}
-                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                whileHover={reduce ? undefined : { y: -4, scale: 1.08 }}
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-coral/30 bg-white/60 dark:bg-gray-800/60 backdrop-blur text-gray-800 dark:text-white hover:bg-coral hover:text-white hover:border-coral transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-coral/40"
-              >
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </motion.a>
-            </li>
-          ))}
-        </motion.ul>
-
-        {/* Indicateur de défilement */}
-        <motion.div variants={item} className="flex justify-center mt-14">
-          <motion.button
-            type="button"
-            onClick={() => scrollToId('about')}
-            aria-label={t('about.title')}
-            animate={reduce ? undefined : { y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="rounded-full p-1 text-coral focus:outline-none focus-visible:ring-4 focus-visible:ring-coral/40"
-          >
-            <ChevronDown className="w-8 h-8" aria-hidden="true" />
-          </motion.button>
+            {/* Puces tech flottantes */}
+            <motion.span
+              aria-hidden="true"
+              dir="ltr"
+              style={{ transform: 'translateZ(50px)' }}
+              animate={reduce ? undefined : { y: [0, -8, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute -top-4 -left-4 rounded-xl bg-white dark:bg-gray-800 px-3 py-1.5 font-mono text-sm font-bold text-coral-strong dark:text-coral shadow-lg ring-1 ring-black/5 dark:ring-white/10"
+            >
+              &lt;/&gt;
+            </motion.span>
+            <motion.span
+              aria-hidden="true"
+              dir="ltr"
+              style={{ transform: 'translateZ(50px)' }}
+              animate={reduce ? undefined : { y: [0, 8, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute -bottom-4 -right-4 rounded-xl bg-white dark:bg-gray-800 px-3 py-1.5 font-mono text-sm font-bold text-mint-strong dark:text-mint shadow-lg ring-1 ring-black/5 dark:ring-white/10"
+            >
+              AI
+            </motion.span>
+          </motion.div>
         </motion.div>
       </motion.div>
+
+      {/* Indicateur de défilement */}
+      <motion.button
+        type="button"
+        onClick={() => scrollToId('about')}
+        aria-label={t('about.title')}
+        animate={reduce ? undefined : { y: [0, 8, 0] }}
+        transition={{ duration: 2, repeat: Infinity }}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full p-1 text-coral hidden sm:block focus:outline-none focus-visible:ring-4 focus-visible:ring-coral/40"
+      >
+        <ChevronDown className="w-7 h-7" aria-hidden="true" />
+      </motion.button>
     </section>
   );
 };

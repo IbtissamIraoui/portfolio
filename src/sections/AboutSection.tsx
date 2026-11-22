@@ -21,18 +21,20 @@ const AboutSection: React.FC = () => {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="py-20 px-4 bg-cream dark:bg-gray-800 transition-colors duration-300"
+      className="py-24 px-4 bg-cream dark:bg-gray-800 transition-colors duration-300"
     >
       <div className="max-w-3xl mx-auto">
         {/* Titre */}
         <motion.div {...fadeUp()} className="text-center mb-12">
+          <p dir="ltr" className="mb-3 font-mono text-sm text-mint-strong dark:text-mint">
+            <span className="text-coral-strong dark:text-coral">&gt;</span> about
+          </p>
           <h2
             id="about-title"
-            className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4 text-gray-900 dark:text-white"
+            className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-5 text-gray-900 dark:text-white"
           >
             {t('about.title')} <span className="text-coral">{t('about.titleHighlight')}</span>
           </h2>
-          <div className="h-1 w-24 bg-coral mx-auto rounded-full" aria-hidden="true"></div>
         </motion.div>
 
         {/* Les 2 paragraphes */}

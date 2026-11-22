@@ -14,22 +14,22 @@ const categoryIcons: Record<SkillCategory['id'], LucideIcon> = {
 
 const accentStyles = {
   coral: {
-    card: 'bg-coral/10 dark:bg-gray-800/95 border-coral/25 dark:border-coral/25',
+    card: 'bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700 hover:border-coral/70 dark:hover:border-coral/60',
     bar: 'from-coral to-coral-light',
     icon: 'bg-coral/25 text-coral-strong dark:bg-coral/20 dark:text-coral',
     title: 'text-coral-strong dark:text-coral',
     badge: 'bg-coral/25 text-coral-strong dark:bg-coral/20 dark:text-coral',
-    chip: 'border-coral/25 bg-white/75 hover:border-coral-strong hover:bg-coral/20 dark:border-coral/25 dark:bg-gray-700/80 dark:hover:border-coral dark:hover:bg-coral/20',
+    chip: 'border-gray-200 bg-gray-50 hover:border-coral-strong hover:bg-coral/15 dark:border-gray-700 dark:bg-gray-800 dark:hover:border-coral dark:hover:bg-coral/15',
     iconFallback: 'text-coral-strong dark:text-coral',
     shadow: 'rgba(226,109,109,0.18)',
   },
   mint: {
-    card: 'bg-mint/25 dark:bg-gray-800/95 border-mint/40 dark:border-mint/30',
+    card: 'bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700 hover:border-mint-strong/60 dark:hover:border-mint/60',
     bar: 'from-mint to-mint-strong',
     icon: 'bg-mint/50 text-mint-strong dark:bg-mint/20 dark:text-mint',
     title: 'text-mint-strong dark:text-mint',
     badge: 'bg-mint/50 text-mint-strong dark:bg-mint/20 dark:text-mint',
-    chip: 'border-mint/40 bg-white/75 hover:border-mint-strong hover:bg-mint/35 dark:border-mint/30 dark:bg-gray-700/80 dark:hover:border-mint dark:hover:bg-mint/15',
+    chip: 'border-gray-200 bg-gray-50 hover:border-mint-strong hover:bg-mint/30 dark:border-gray-700 dark:bg-gray-800 dark:hover:border-mint dark:hover:bg-mint/15',
     iconFallback: 'text-mint-strong dark:text-mint',
     shadow: 'rgba(79,156,148,0.18)',
   },
@@ -44,9 +44,9 @@ const SkillChip: React.FC<{
 
   return (
     <motion.div
-      whileHover={reducedMotion ? undefined : { y: -2, boxShadow: `0 8px 18px ${style.shadow}` }}
+      whileHover={reducedMotion ? undefined : { y: -3, boxShadow: `0 8px 18px ${style.shadow}` }}
       transition={{ type: 'spring', stiffness: 340, damping: 22 }}
-      className={`skill-chip inline-flex cursor-default items-center gap-2.5 rounded-full border px-3.5 py-2 text-sm font-medium text-gray-800 shadow-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-cream dark:text-gray-100 dark:focus-visible:ring-offset-gray-900 ${style.chip}`}
+      className={`skill-chip inline-flex cursor-default items-center gap-2.5 rounded-lg border px-3 py-2 font-mono text-[13px] font-medium text-gray-800 shadow-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-cream dark:text-gray-100 dark:focus-visible:ring-offset-gray-900 ${style.chip}`}
       tabIndex={0}
       aria-label={skill.name}
     >
@@ -79,9 +79,9 @@ const SkillCategoryCard: React.FC<{
   return (
     <motion.article
       variants={reducedMotion ? undefined : cardVariants}
-      className={`group relative overflow-hidden rounded-2xl border p-5 shadow-sm backdrop-blur-sm transition-shadow duration-300 hover:shadow-lg md:p-6 ${style.card} ${category.id === 'programming' ? 'md:col-span-2' : ''}`}
+      className={`group relative overflow-hidden rounded-2xl border p-5 shadow-sm transition-[box-shadow,border-color] duration-300 hover:shadow-xl md:p-6 ${style.card} ${category.id === 'programming' ? 'md:col-span-2' : ''}`}
     >
-      <div className={`skill-accent-bar relative mb-5 h-1 overflow-hidden rounded-full bg-gradient-to-r ${style.bar}`}>
+      <div className={`skill-accent-bar relative mb-5 h-0.5 w-16 overflow-hidden rounded-full bg-gradient-to-r ${style.bar}`}>
         <span className="skill-accent-shine absolute inset-y-0 -left-1/3 w-1/3 bg-white/35" />
       </div>
 
@@ -90,7 +90,7 @@ const SkillCategoryCard: React.FC<{
           <Icon size={21} aria-hidden="true" />
         </span>
         <h3 className={`min-w-0 flex-1 text-lg font-bold md:text-xl ${style.title}`}>{title}</h3>
-        <span className={`rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums ${style.badge}`} aria-label={`${category.skills.length}`}>
+        <span dir="ltr" className={`rounded-md px-2 py-1 font-mono text-xs font-semibold tabular-nums ${style.badge}`} aria-label={`${category.skills.length}`}>
           {category.skills.length}
         </span>
       </div>
@@ -118,16 +118,18 @@ const SkillsSection: React.FC = () => {
   return (
     <section
       id="skills"
-      className="bg-gradient-to-b from-cream to-white px-4 py-20 transition-colors duration-300 dark:from-gray-900 dark:to-gray-800"
+      className="bg-gradient-to-b from-cream to-white px-4 py-24 transition-colors duration-300 dark:from-gray-900 dark:to-gray-800"
       aria-labelledby="skills-heading"
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-12 text-center md:mb-14">
-          <h2 id="skills-heading" className="mb-4 text-4xl font-bold text-gray-900 dark:text-white md:text-5xl">
+          <p dir="ltr" className="mb-3 font-mono text-sm text-mint-strong dark:text-mint">
+            <span className="text-coral-strong dark:text-coral">&gt;</span> skills
+          </p>
+          <h2 id="skills-heading" className="text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white md:text-6xl">
             {t('skills.title')}{' '}
-            <span className="text-coral-strong dark:text-coral">{t('skills.titleHighlight')}</span>
+            <span className="text-coral">{t('skills.titleHighlight')}</span>
           </h2>
-          <div className="mx-auto h-1 w-24 rounded-full bg-coral" />
         </div>
 
         <motion.div

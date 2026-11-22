@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import './index.css'
 import { ThemeProvider, LanguageProvider, useTheme } from './contexts'
 import Navbar from './components/Navbar'
@@ -27,20 +26,7 @@ function AppContent() {
     whiteAlt: isDark ? '#111827' : '#ffffff',       // dark:bg-gray-900 / bg-white
   };
 
-  useEffect(() => {
-    // SEO Meta tags
-    document.title = 'Ibtissam Iraoui - Développeuse Full-Stack & Administratrice Réseau';
-    
-    const metaDescription = document.createElement('meta');
-    metaDescription.name = 'description';
-    metaDescription.content = 'Portfolio professionnel d\'Ibtissam Iraoui, développeuse Full-Stack & administratrice réseau. À la recherche d\'une opportunité de stage PFE.';
-    document.head.appendChild(metaDescription);
-
-    const metaKeywords = document.createElement('meta');
-    metaKeywords.name = 'keywords';
-    metaKeywords.content = 'développeuse, full-stack, réseau, ingénieur, portfolio, stage, IA';
-    document.head.appendChild(metaKeywords);
-  }, []);
+  // Les balises SEO (title, description, Open Graph) sont dans index.html.
 
   return (
     <div className="bg-cream dark:bg-gray-900 text-gray-900 dark:text-white min-h-screen transition-colors duration-300">
