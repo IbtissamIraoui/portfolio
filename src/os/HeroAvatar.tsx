@@ -103,7 +103,10 @@ export default function HeroAvatar({ mode = 'desktop', className = '' }: HeroAva
       </div>
 
       {mode === 'desktop' && (
-        <div className="absolute -right-24 bottom-28 flex gap-1.5" role="group" aria-label="Direction du regard">
+        <div className="absolute -right-24 bottom-28 flex items-center gap-1.5" role="group" aria-label={pick(language, 'Direction du regard', 'Gaze direction', 'اتجاه النظر')}>
+          <span className="rounded-full bg-white/80 px-2 py-1 font-['DM_Mono',monospace] text-[10px] uppercase tracking-[0.12em] text-[#b5655d] shadow-sm">
+            {pick(language, 'Regard :', 'Look:', 'النظر:')}
+          </span>
           {pills.map((p) => (
             <button
               key={p.id}

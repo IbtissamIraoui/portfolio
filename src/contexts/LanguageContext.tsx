@@ -399,11 +399,11 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const t = (key: string): string => {
     const keys = key.split('.');
-    let value: any = translations[language];
+    let value: unknown = translations[language];
     for (const k of keys) {
-      value = value?.[k];
+      value = (value as Record<string, unknown> | undefined)?.[k];
     }
-    if (value === undefined || value === null || value === '') {
+    if (typeof value !== 'string' || value === '') {
       if (import.meta.env.DEV) console.warn(`[i18n] Missing translation key "${key}" for language "${language}"`);
       return key;
     }
@@ -419,6 +419,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components -- le hook vit avec son contexte
 export const useLanguage = () => {
   const context = useContext(LanguageContext);
   if (!context) throw new Error('useLanguage must be used within LanguageProvider');
