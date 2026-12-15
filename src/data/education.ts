@@ -1,24 +1,24 @@
 export const educationData = [
   {
-    degree: 'Cycle Ingénieur',
+    degree: 'Cycle ingénieur',
     school: 'ENSA El Jadida',
-    field: 'Génie Informatique',
-    year: '2025 - En cours',
-    description: 'Étudiant en 2ème année du cycle d\'ingénieur',
+    field: 'ISIC (Ingénierie des Systèmes d\'Information et de Communication)',
+    year: '2025 – 2027 (diplôme prévu)',
+    description: 'Élève ingénieure en dernière année du cycle ISIC',
   },
   {
     degree: 'Licence',
-    school: 'Université',
-    field: 'Informatique & Mathématiques Appliquées',
-    year: '2024 - 2025',
-    description: 'Completion of bachelor degree',
+    school: 'FP Sidi Bennour',
+    field: 'Informatique et Mathématiques Appliquées',
+    year: '2024 – 2025',
+    description: 'Licence en Informatique et Mathématiques Appliquées',
   },
   {
     degree: 'DUT',
     school: 'EST Sidi Bennour',
     field: 'Génie Informatique',
-    year: '2022 - 2024',
-    description: 'Diplôme Universitaire de Technologie',
+    year: '2022 – 2024',
+    description: 'Diplôme Universitaire de Technologie en Génie Informatique',
   },
 ];
 

@@ -1,0 +1,10 @@
+{
+  "frames": 33,
+  "frameWidth": 411,
+  "frameHeight": 720,
+  "idle": 14,
+  "blink": [
+    31,
+    32
+  ]
+}

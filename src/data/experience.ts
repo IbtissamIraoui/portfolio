@@ -12,20 +12,6 @@ export interface ExperienceItem {
 
 export const experienceData: ExperienceItem[] = [
   {
-    title: 'Stage PFE',
-    company: 'À définir',
-    location: 'Maroc',
-    period: 'Février 2027 - En recherche',
-    type: 'stage',
-    description: 'Recherche active d\'un stage de fin d\'études en développement full stack et intelligence artificielle.',
-    tasks: [
-      'Développement d\'applications web full stack',
-      'Intégration de solutions IA (LLM, RAG, Machine Learning)',
-    ],
-    technologies: ['Angular', 'Spring Boot', 'Python', 'LLM', 'RAG'],
-    icon: '🔍',
-  },
-  {
     title: 'Stagiaire développeuse Full Stack',
     company: 'Syoweb',
     location: 'Marrakech, Maroc',
@@ -84,20 +70,6 @@ export const experienceData: ExperienceItem[] = [
 
 export const experienceDataEn: ExperienceItem[] = [
   {
-    title: 'Final Year Internship (PFE)',
-    company: 'To be determined',
-    location: 'Morocco',
-    period: 'February 2027 - Seeking',
-    type: 'stage',
-    description: 'Actively seeking a final year internship in full-stack development and artificial intelligence.',
-    tasks: [
-      'Full-stack web application development',
-      'AI solution integration (LLM, RAG, Machine Learning)',
-    ],
-    technologies: ['Angular', 'Spring Boot', 'Python', 'LLM', 'RAG'],
-    icon: '🔍',
-  },
-  {
     title: 'Full-Stack Developer Intern',
     company: 'Syoweb',
     location: 'Marrakech, Morocco',
@@ -155,20 +127,6 @@ export const experienceDataEn: ExperienceItem[] = [
 ];
 
 export const experienceDataAr: ExperienceItem[] = [
-  {
-    title: 'تدريب نهاية الدراسة (PFE)',
-    company: 'قيد البحث',
-    location: 'المغرب',
-    period: 'فبراير 2027 - بحث',
-    type: 'stage',
-    description: 'بحث نشط عن تدريب نهاية الدراسة في تطوير Full Stack والذكاء الاصطناعي.',
-    tasks: [
-      'تطوير تطبيقات ويب Full Stack',
-      'دمج حلول الذكاء الاصطناعي (LLM, RAG, التعلم الآلي)',
-    ],
-    technologies: ['Angular', 'Spring Boot', 'Python', 'LLM', 'RAG'],
-    icon: '🔍',
-  },
   {
     title: 'متدربة مطورة Full Stack',
     company: 'Syoweb',

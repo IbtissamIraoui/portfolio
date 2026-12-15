@@ -2,8 +2,8 @@
 export const config = {
   // Informations personnelles
   name: 'Ibtissam Iraoui',
-  title: 'Développeuse Full-Stack & Administratrice Réseau',
-  status: 'Étudiante en 2ème année du cycle d\'ingénieur à l\'ENSA El Jadida',
+  title: 'Développeuse Full Stack, IA & Automatisation',
+  status: 'Élève ingénieure en dernière année ISIC à l\'ENSA El Jadida',
   headline: 'Passionnée par l\'innovation, le développement logiciel et les systèmes.',
   tagline: 'À la recherche d\'une opportunité de stage PFE / technique dans le développement ou l\'IA.',
 

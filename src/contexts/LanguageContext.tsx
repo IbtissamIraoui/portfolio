@@ -26,8 +26,8 @@ const translations = {
     hero: {
       available: 'Disponible pour un stage PFE — février 2027',
       contactCta: 'Me contacter',
-      title: 'Développeuse Full-Stack & Administratrice Réseau',
-      subtitle: 'Étudiante en Ingénierie Informatique | Experte en technologies Web & Réseaux',
+      title: 'Développeuse Full Stack, IA & Automatisation',
+      subtitle: 'Élève ingénieure ISIC (Bac+5) à l\'ENSA El Jadida',
       cta: 'Télécharger mon CV',
     },
     about: {
@@ -118,7 +118,7 @@ const translations = {
       error: 'Erreur lors de l\'envoi du message',
     },
     footer: {
-      description: 'Développeuse Full-Stack & Administratrice Réseau. Passionnée par l\'innovation et la technologie.',
+      description: 'Développeuse Full Stack, IA & Automatisation. Passionnée par l\'innovation et la technologie.',
       navigation: 'Navigation',
       followMe: 'Suivez-moi',
       madeWith: 'Fait avec',
@@ -148,8 +148,8 @@ const translations = {
     hero: {
       available: 'Available for a final-year internship — February 2027',
       contactCta: 'Contact me',
-      title: 'Full-Stack Developer & Network Administrator',
-      subtitle: 'Computer Science Engineering Student | Expert in Web & Network Technologies',
+      title: 'Full Stack, AI & Automation Developer',
+      subtitle: 'ISIC engineering student (5-year degree) at ENSA El Jadida',
       cta: 'Download my CV',
     },
     about: {
@@ -240,7 +240,7 @@ const translations = {
       error: 'Error sending message',
     },
     footer: {
-      description: 'Full-Stack Developer & Network Administrator. Passionate about innovation and technology.',
+      description: 'Full Stack, AI & Automation Developer. Passionate about innovation and technology.',
       navigation: 'Navigation',
       followMe: 'Follow me',
       madeWith: 'Made with',
@@ -270,8 +270,8 @@ const translations = {
     hero: {
       available: 'متاحة لتدريب نهاية الدراسة — فبراير 2027',
       contactCta: 'تواصلي معي',
-      title: 'مطورة كاملة الكدسة ومسؤولة الشبكات',
-      subtitle: 'طالبة هندسة علوم الحاسوب | خبيرة في تقنيات الويب والشبكات',
+      title: 'مطورة Full Stack والذكاء الاصطناعي والأتمتة',
+      subtitle: 'طالبة مهندسة ISIC (باك+5) في المدرسة الوطنية للعلوم التطبيقية بالجديدة',
       cta: 'تحميل السيرة الذاتية',
     },
     about: {
@@ -362,7 +362,7 @@ const translations = {
       error: 'خطأ في إرسال الرسالة',
     },
     footer: {
-      description: 'مطورة كاملة الكدسة ومسؤولة الشبكات. شغوفة بالابتكار والتكنولوجيا.',
+      description: 'مطورة Full Stack والذكاء الاصطناعي والأتمتة. شغوفة بالابتكار والتكنولوجيا.',
       navigation: 'التنقل',
       followMe: 'تابعني',
       madeWith: 'تم إنشاؤه بـ',
