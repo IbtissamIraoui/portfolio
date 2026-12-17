@@ -105,8 +105,10 @@ function Window({ app, state, z, focused, bounds, onFocus, onClose, onMinimize }
       initial={{ opacity: 0, scale: 0.9, rotateX: 24, rotateY: -8 }}
       animate={state.minimized ? { opacity: 0, scale: 0.5, rotateX: -50, pointerEvents: 'none' } : { opacity: 1, scale: 1, rotateX: 0, rotateY: 0, pointerEvents: 'auto' }}
       transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-      className={`absolute flex flex-col overflow-hidden rounded-xl border border-black/10 dark:border-white/15 bg-[#f5f5f7]/85 dark:bg-[#1e1e22]/85 backdrop-blur-2xl ${
-        focused ? 'shadow-[0_24px_70px_rgba(0,0,0,0.35)]' : 'shadow-[0_10px_30px_rgba(0,0,0,0.2)]'
+      className={`absolute flex flex-col overflow-hidden rounded-xl border border-black/10 dark:border-white/15 backdrop-blur-2xl ${
+        focused
+          ? 'bg-[#f5f5f7]/[0.97] dark:bg-[#1e1e22]/[0.97] shadow-[0_24px_70px_rgba(0,0,0,0.35)]'
+          : 'bg-[#f5f5f7]/90 dark:bg-[#1e1e22]/90 shadow-[0_10px_30px_rgba(0,0,0,0.2)]'
       }`}
     >
       <div

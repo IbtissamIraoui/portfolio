@@ -93,7 +93,7 @@ const Card = ({ children, className = '' }: { children: React.ReactNode; classNa
 export function AboutContent() {
   const { t, language } = useLanguage();
   const L = useLabels(language);
-  const keys = ['fullstack', 'network', 'cloud', 'ai', 'security', 'teamwork'] as const;
+  const keys = ['fullstack', 'ai', 'automation', 'mobile', 'devops', 'teamwork'] as const;
 
   return (
     <div className="space-y-5">

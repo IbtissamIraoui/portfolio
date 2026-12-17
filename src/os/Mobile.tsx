@@ -45,7 +45,7 @@ function MobileHero() {
         {pick(language, 'Je conçois des applications fiables.', 'I build reliable applications.', 'أبني تطبيقات موثوقة.')}
       </p>
       <HeroAvatar mode="mobile" className="relative -mx-6 mt-2 h-[300px]" />
-      <p className="-mt-6 text-center font-['DM_Mono',monospace] text-[10px] uppercase tracking-[0.16em] text-[#c9786f]">
+      <p className="relative z-10 mt-1 text-center font-['DM_Mono',monospace] text-[10px] uppercase tracking-[0.16em] text-[#c9786f]">
         {pick(language, 'Touche à gauche ou à droite', 'Tap left or right of her', 'المس يمين أو يسار الشخصية')}
       </p>
     </section>

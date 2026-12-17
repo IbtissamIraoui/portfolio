@@ -33,16 +33,16 @@ const translations = {
     about: {
       title: 'À propos de',
       titleHighlight: 'moi',
-      intro1: 'Je suis <strong>Ibtissam Iraoui</strong>, une développeuse passionnée et étudiante ingénieure à l\'ENSA El Jadida. Avec une solide formation en informatique, je maîtrise les technologies modernes du développement web et des systèmes.',
-      intro2: 'Ma <strong>double compétence</strong> en développement Full-Stack et administration réseau me permet d\'appréhender les projets de manière holistique, du frontend jusqu\'à l\'infrastructure. Je suis particulièrement intéressée par le <strong>cloud computing</strong>, la <strong>cybersécurité</strong> et l\'<strong>intelligence artificielle</strong>.',
+      intro1: 'Je suis <strong>Ibtissam Iraoui</strong>, élève ingénieure en ISIC à l\'ENSA El Jadida. Je développe des applications web et mobiles de bout en bout, et j\'y intègre de l\'<strong>intelligence artificielle</strong> et de l\'<strong>automatisation</strong> quand elles apportent une vraie valeur.',
+      intro2: 'J\'ai notamment conçu un <strong>ERP</strong> chez Syoweb (Angular, Spring Boot, pointage par reconnaissance faciale), un <strong>chatbot RAG</strong> qui s\'appuie sur un LLM local et des <strong>workflows n8n</strong> pour automatiser un e-commerce. Ce qui me motive : partir d\'un besoin concret et livrer un produit qui fonctionne, du modèle de données jusqu\'à l\'interface.',
       description: 'Découvrez mes compétences techniques et mes domaines d\'expertise.',
       highlights: {
-        fullstack: { title: 'Développement Full-Stack', description: 'Expertise en frontend (React, Vue) et backend (Node.js, Laravel, Django)' },
-        network: { title: 'Administration Réseau', description: 'Compétences en systèmes, réseaux TCP/IP, sécurité et infrastructure' },
-        cloud: { title: 'Cloud & DevOps', description: 'Connaissances en AWS, Azure, Docker et déploiement d\'applications' },
-        ai: { title: 'IA & Machine Learning', description: 'Intérêt pour les LLMs, RAG, agents IA et solutions innovantes' },
-        security: { title: 'Cybersécurité', description: 'Fondamentaux en sécurité réseau, firewalls, VPN et Linux hardening' },
-        teamwork: { title: 'Travail en Équipe', description: 'Capacité à résoudre des problèmes complexes collaborativement' },
+        fullstack: { title: 'Développement Full Stack', description: 'Applications web de bout en bout : Angular, React et Vue.js côté front ; Spring Boot, Laravel et Node.js côté back' },
+        ai: { title: 'IA & LLM', description: 'Chatbot RAG avec LangChain, ChromaDB et un LLM local (Ollama) ; modèles de Machine Learning et de Deep Learning' },
+        automation: { title: 'Automatisation', description: 'Workflows n8n connectés à des API REST et des webhooks pour automatiser des processus métier' },
+        mobile: { title: 'Développement mobile', description: 'Applications Android en Java et applications React Native avec Expo' },
+        devops: { title: 'Déploiement', description: 'Conteneurisation avec Docker, gestion de versions avec Git et GitHub' },
+        teamwork: { title: 'Travail en équipe', description: 'Recueil des besoins, rédaction des spécifications et livraison en équipe' },
       },
       stats: {
         projects: 'Projets',
@@ -155,16 +155,16 @@ const translations = {
     about: {
       title: 'About',
       titleHighlight: 'Me',
-      intro1: 'I am <strong>Ibtissam Iraoui</strong>, a passionate developer and engineering student at ENSA El Jadida. With a solid background in computer science, I master modern web development and systems technologies.',
-      intro2: 'My <strong>dual expertise</strong> in Full-Stack development and network administration allows me to approach projects holistically, from frontend to infrastructure. I am particularly interested in <strong>cloud computing</strong>, <strong>cybersecurity</strong>, and <strong>artificial intelligence</strong>.',
+      intro1: 'I am <strong>Ibtissam Iraoui</strong>, an ISIC engineering student at ENSA El Jadida. I build web and mobile applications end to end, and I add <strong>artificial intelligence</strong> and <strong>automation</strong> where they bring real value.',
+      intro2: 'Among other things, I built an <strong>ERP</strong> at Syoweb (Angular, Spring Boot, facial-recognition attendance), a <strong>RAG chatbot</strong> running on a local LLM, and <strong>n8n workflows</strong> that automate an e-commerce store. What drives me: starting from a concrete need and shipping a product that works, from the data model to the interface.',
       description: 'Discover my technical skills and areas of expertise.',
       highlights: {
-        fullstack: { title: 'Full-Stack Development', description: 'Expertise in frontend (React, Vue) and backend (Node.js, Laravel, Django)' },
-        network: { title: 'Network Administration', description: 'Skills in systems, TCP/IP networks, security and infrastructure' },
-        cloud: { title: 'Cloud & DevOps', description: 'Knowledge in AWS, Azure, Docker and application deployment' },
-        ai: { title: 'AI & Machine Learning', description: 'Interest in LLMs, RAG, AI agents and innovative solutions' },
-        security: { title: 'Cybersecurity', description: 'Fundamentals in network security, firewalls, VPN and Linux hardening' },
-        teamwork: { title: 'Teamwork', description: 'Ability to solve complex problems collaboratively' },
+        fullstack: { title: 'Full Stack Development', description: 'End-to-end web apps: Angular, React and Vue.js on the front end; Spring Boot, Laravel and Node.js on the back end' },
+        ai: { title: 'AI & LLMs', description: 'RAG chatbot with LangChain, ChromaDB and a local LLM (Ollama); Machine Learning and Deep Learning models' },
+        automation: { title: 'Automation', description: 'n8n workflows connected to REST APIs and webhooks to automate business processes' },
+        mobile: { title: 'Mobile Development', description: 'Android apps in Java and React Native apps with Expo' },
+        devops: { title: 'Deployment', description: 'Containerization with Docker, version control with Git and GitHub' },
+        teamwork: { title: 'Teamwork', description: 'Gathering requirements, writing specifications and delivering as a team' },
       },
       stats: {
         projects: 'Projects',
@@ -277,16 +277,16 @@ const translations = {
     about: {
       title: 'عن',
       titleHighlight: 'نفسي',
-      intro1: 'أنا <strong>ابتسام إراوي</strong>، مطورة شغوفة وطالبة هندسة في المدرسة الوطنية للعلوم التطبيقية بالجديدة. بخلفية قوية في علوم الحاسوب، أتقن التقنيات الحديثة لتطوير الويب والأنظمة.',
-      intro2: '<strong>كفاءتي المزدوجة</strong> في تطوير Full-Stack وإدارة الشبكات تمكنني من التعامل مع المشاريع بشكل شامل، من الواجهة الأمامية إلى البنية التحتية. أهتم بشكل خاص بـ<strong>الحوسبة السحابية</strong> و<strong>الأمن السيبراني</strong> و<strong>الذكاء الاصطناعي</strong>.',
+      intro1: 'أنا <strong>ابتسام إراوي</strong>، طالبة مهندسة في تخصص ISIC بالمدرسة الوطنية للعلوم التطبيقية بالجديدة. أطوّر تطبيقات الويب والهاتف من البداية إلى النهاية، وأدمج فيها <strong>الذكاء الاصطناعي</strong> و<strong>الأتمتة</strong> حين تضيف قيمة حقيقية.',
+      intro2: 'من بين ما أنجزته: نظام <strong>ERP</strong> لدى Syoweb (Angular و Spring Boot وتسجيل الحضور بالتعرف على الوجه)، و<strong>روبوت محادثة RAG</strong> يعتمد على نموذج لغوي محلي، و<strong>مسارات عمل n8n</strong> لأتمتة متجر إلكتروني. ما يحفزني: الانطلاق من حاجة ملموسة وتسليم منتج يعمل، من نموذج البيانات إلى الواجهة.',
       description: 'اكتشف مهاراتي التقنية ومجالات خبرتي.',
       highlights: {
-        fullstack: { title: 'تطوير كامل', description: 'خبرة في الواجهة الأمامية (React, Vue) والخلفية (Node.js, Laravel, Django)' },
-        network: { title: 'إدارة الشبكات', description: 'مهارات في الأنظمة وشبكات TCP/IP والأمان والبنية التحتية' },
-        cloud: { title: 'السحابة و DevOps', description: 'معرفة بـ AWS و Azure و Docker ونشر التطبيقات' },
-        ai: { title: 'الذكاء الاصطناعي', description: 'اهتمام بنماذج اللغة الكبيرة و RAG وعملاء الذكاء الاصطناعي' },
-        security: { title: 'الأمن السيبراني', description: 'أساسيات أمن الشبكات وجدران الحماية و VPN وتأمين Linux' },
-        teamwork: { title: 'العمل الجماعي', description: 'القدرة على حل المشكلات المعقدة بشكل تعاوني' },
+        fullstack: { title: 'تطوير Full Stack', description: 'تطبيقات ويب متكاملة: Angular و React و Vue.js للواجهة، و Spring Boot و Laravel و Node.js للخلفية' },
+        ai: { title: 'الذكاء الاصطناعي والنماذج اللغوية', description: 'روبوت محادثة RAG باستخدام LangChain و ChromaDB ونموذج لغوي محلي (Ollama)، ونماذج التعلم الآلي والتعلم العميق' },
+        automation: { title: 'الأتمتة', description: 'مسارات عمل n8n مرتبطة بواجهات REST و webhooks لأتمتة العمليات' },
+        mobile: { title: 'تطوير تطبيقات الهاتف', description: 'تطبيقات Android بلغة Java وتطبيقات React Native باستخدام Expo' },
+        devops: { title: 'النشر', description: 'الحاويات باستخدام Docker، وإدارة الإصدارات باستخدام Git و GitHub' },
+        teamwork: { title: 'العمل الجماعي', description: 'جمع الاحتياجات وكتابة المواصفات والتسليم ضمن فريق' },
       },
       stats: {
         projects: 'المشاريع',
@@ -399,11 +399,11 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const t = (key: string): string => {
     const keys = key.split('.');
-    let value: any = translations[language];
+    let value: unknown = translations[language];
     for (const k of keys) {
-      value = value?.[k];
+      value = (value as Record<string, unknown> | undefined)?.[k];
     }
-    if (value === undefined || value === null || value === '') {
+    if (typeof value !== 'string' || value === '') {
       if (import.meta.env.DEV) console.warn(`[i18n] Missing translation key "${key}" for language "${language}"`);
       return key;
     }
@@ -419,6 +419,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components -- le hook vit avec son contexte
 export const useLanguage = () => {
   const context = useContext(LanguageContext);
   if (!context) throw new Error('useLanguage must be used within LanguageProvider');
