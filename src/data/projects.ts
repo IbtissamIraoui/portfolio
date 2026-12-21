@@ -75,6 +75,108 @@ export const projectsData: Project[] = [
     demoUrl: 'https://ibtissamiraoui.github.io/Hayat/',
   },
   {
+    id: 'vericlaim',
+    title: 'VeriClaim AI — Sinistres auto par agents IA',
+    description:
+      'Instruction traçable des sinistres automobiles par des agents d\'IA multimodaux (vision, OCR, audio) : chaque décision s\'appuie sur des preuves citées.',
+    descriptionEn:
+      'Traceable car-insurance claim handling by multimodal AI agents (vision, OCR, audio): every decision rests on cited evidence.',
+    descriptionAr:
+      'معالجة قابلة للتتبع لملفات حوادث السيارات بواسطة وكلاء ذكاء اصطناعي متعددي الوسائط (رؤية، OCR، صوت): كل قرار يستند إلى أدلة موثقة.',
+    detailedDescription: [
+      'Agents spécialisés en parallèle avec LangGraph : vision (OpenCV et modèle de vision), documents (OCR local RapidOCR) et audio (transcription horodatée).',
+      'EvidenceStore : chaque preuve est citée jusqu\'à sa source, avec signaux de risque expliqués, arbitre déterministe et revue humaine.',
+      'Réalisé pour l\'AXA HackShield Graduate Hackathon 2026 (track Data & AI) : 165 tests backend (pytest) et 60 tests de bout en bout (Playwright).',
+    ],
+    detailedDescriptionEn: [
+      'Specialised agents running in parallel with LangGraph: vision (OpenCV and a vision model), documents (local RapidOCR) and audio (timestamped transcription).',
+      'EvidenceStore: every piece of evidence is cited back to its source, with explained risk signals, a deterministic arbiter and human review.',
+      'Built for the AXA HackShield Graduate Hackathon 2026 (Data & AI track): 165 backend tests (pytest) and 60 end-to-end tests (Playwright).',
+    ],
+    detailedDescriptionAr: [
+      'وكلاء متخصصون يعملون بالتوازي عبر LangGraph: الرؤية (OpenCV ونموذج رؤية)، الوثائق (OCR محلي RapidOCR) والصوت (تفريغ مؤرخ).',
+      'EvidenceStore: كل دليل موثق حتى مصدره، مع إشارات مخاطر مفسرة وحَكَم حتمي ومراجعة بشرية.',
+      'أُنجز لهاكاثون AXA HackShield Graduate 2026 (مسار Data & AI): 165 اختبارًا للخلفية (pytest) و60 اختبارًا شاملًا (Playwright).',
+    ],
+    category: ['IA', 'Full-Stack'],
+    badge: 'Hackathon AXA HackShield 2026',
+    badgeEn: 'AXA HackShield Hackathon 2026',
+    badgeAr: 'هاكاثون AXA HackShield 2026',
+    year: 'Décembre 2026',
+    technologies: ['Python', 'FastAPI', 'LangGraph', 'OpenCV', 'RapidOCR', 'MongoDB', 'Next.js', 'TypeScript', 'Playwright'],
+    screenshot: '/screenshots/vericlaim.jpg',
+    githubUrl: 'https://github.com/IbtissamIraoui/vericlaim-ai-deepvision',
+    demoUrl: null,
+  },
+  {
+    id: 'amane',
+    title: 'Amane — Plateforme DevSecOps',
+    description:
+      'Audit de sécurité des applications (note A–F et plan de correction) et détection & réponse aux incidents orientée MITRE ATT&CK.',
+    descriptionEn:
+      'Application security audit (A–F grade and fix plan) plus MITRE ATT&CK-oriented incident detection and response.',
+    descriptionAr:
+      'تدقيق أمن التطبيقات (تقييم من A إلى F وخطة تصحيح) واكتشاف الحوادث والاستجابة لها وفق MITRE ATT&CK.',
+    detailedDescription: [
+      'Amane Audit : analyse du code (Python, JS/TS, PHP, Java), des secrets, des dépendances vulnérables, de Docker et de la CI, avec architecture reconstituée.',
+      'Amane Watch : mini SIEM / SOAR, de la collecte des logs à la réponse, avec 17 règles de détection mappées ATT&CK et corrélation en incidents.',
+      'Sur le scénario simulé : 18 alertes regroupées en 2 incidents, 0 faux positif ; 191 tests, CI GitHub Actions et Docker non-root.',
+    ],
+    detailedDescriptionEn: [
+      'Amane Audit: analyses code (Python, JS/TS, PHP, Java), secrets, vulnerable dependencies, Docker and CI, and rebuilds the architecture.',
+      'Amane Watch: a mini SIEM / SOAR from log collection to response, with 17 ATT&CK-mapped detection rules and incident correlation.',
+      'On the simulated scenario: 18 alerts grouped into 2 incidents, 0 false positives; 191 tests, GitHub Actions CI and a non-root Docker image.',
+    ],
+    detailedDescriptionAr: [
+      'Amane Audit: تحليل الشيفرة (Python وJS/TS وPHP وJava) والأسرار والتبعيات المعرضة للثغرات وDocker وCI، مع إعادة بناء البنية.',
+      'Amane Watch: نظام SIEM / SOAR مصغر من جمع السجلات إلى الاستجابة، مع 17 قاعدة اكتشاف مرتبطة بـ ATT&CK وربط التنبيهات في حوادث.',
+      'في السيناريو المحاكى: 18 تنبيهًا مجمعة في حادثين، دون أي إنذار كاذب؛ 191 اختبارًا وCI عبر GitHub Actions وصورة Docker دون صلاحيات root.',
+    ],
+    category: ['Sécurité'],
+    badge: 'Projet académique – SecOps, ENSA El Jadida',
+    badgeEn: 'Academic project – SecOps, ENSA El Jadida',
+    badgeAr: 'مشروع أكاديمي – SecOps، ENSA الجديدة',
+    year: '2026',
+    technologies: ['Python', 'FastAPI', 'MITRE ATT&CK', 'OWASP', 'SIEM / SOAR', 'Docker', 'GitHub Actions', 'pytest'],
+    screenshot: '/screenshots/aman.svg',
+    githubUrl: null, // dépôt privé : ajouter 'https://github.com/IbtissamIraoui/Aman' une fois public
+    demoUrl: null,
+  },
+  {
+    id: 'soundscope',
+    title: 'SoundScope — Analyse acoustique en temps réel',
+    description:
+      'Analyse du climat sonore d\'une salle en temps réel : niveau sonore, part d\'information et de bruit par personne, transcription et synthèse IA.',
+    descriptionEn:
+      'Real-time acoustic analysis of a room: sound level, share of information and noise per person, transcription and AI summary.',
+    descriptionAr:
+      'تحليل المناخ الصوتي لقاعة في الوقت الفعلي: مستوى الصوت، ونسبة المعلومة والضجيج لكل شخص، والتفريغ النصي والملخص بالذكاء الاصطناعي.',
+    detailedDescription: [
+      'Un moteur commun : transcription Whisper (et Vosk en direct), identification des voix (MFCC / GMM) et pourcentages par personne.',
+      'Trois interfaces : Streamlit, React (web) avec un backend FastAPI, et React Native (mobile).',
+      'Projet d\'équipe IoT (4 personnes), avec résumé IA, export CSV et rapport PDF de fin de séance.',
+    ],
+    detailedDescriptionEn: [
+      'One shared engine: Whisper transcription (plus live Vosk captions), speaker identification (MFCC / GMM) and per-person percentages.',
+      'Three interfaces: Streamlit, React (web) with a FastAPI backend, and React Native (mobile).',
+      'IoT team project (4 people), with AI summary, CSV export and an end-of-session PDF report.',
+    ],
+    detailedDescriptionAr: [
+      'محرك مشترك: تفريغ نصي بـ Whisper (وVosk مباشرة)، والتعرف على الأصوات (MFCC / GMM) ونِسب لكل شخص.',
+      'ثلاث واجهات: Streamlit، وReact (ويب) مع خلفية FastAPI، وReact Native (محمول).',
+      'مشروع جماعي في إنترنت الأشياء (4 أشخاص)، مع ملخص بالذكاء الاصطناعي وتصدير CSV وتقرير PDF في نهاية الحصة.',
+    ],
+    category: ['IA', 'Mobile'],
+    badge: 'Projet d\'équipe – IoT, ENSA El Jadida',
+    badgeEn: 'Team project – IoT, ENSA El Jadida',
+    badgeAr: 'مشروع جماعي – إنترنت الأشياء، ENSA الجديدة',
+    year: '2026',
+    technologies: ['Python', 'Whisper', 'MFCC / GMM', 'FastAPI', 'React', 'React Native', 'Streamlit'],
+    screenshot: '/screenshots/soundscope.jpg',
+    githubUrl: 'https://github.com/rajaeelkamili/detection-bruit',
+    demoUrl: 'https://github.com/rajaeelkamili/detection-bruit/releases/download/demo-video-2026-12-19/SoundScope_demo_5min.mp4',
+  },
+  {
     id: 'chatbot-ensa-rag',
     title: 'Chatbot ENSA — RAG et LLM local',
     description:
@@ -297,4 +399,4 @@ export const projectsData: Project[] = [
  * Filter categories for the project filter bar.
  * Add or remove categories as needed.
  */
-export const projectFilterCategories = ['Tous', 'IA', 'Full-Stack', 'Mobile', 'Web', 'Data', 'Automatisation'];
+export const projectFilterCategories = ['Tous', 'IA', 'Full-Stack', 'Mobile', 'Web', 'Sécurité', 'Data', 'Automatisation'];
