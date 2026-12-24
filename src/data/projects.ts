@@ -177,6 +177,40 @@ export const projectsData: Project[] = [
     demoUrl: 'https://github.com/rajaeelkamili/detection-bruit/releases/download/demo-video-2026-12-19/SoundScope_demo_5min.mp4',
   },
   {
+    id: 'feu-rouge-intelligent',
+    title: 'Carrefour intelligent — Feux ESP32, SUMO et DQN',
+    description:
+      'Feux d\'un vrai carrefour d\'El Jadida pilotés par un ESP32 et un agent DQN, testés dans une simulation SUMO du carrefour réel.',
+    descriptionEn:
+      'Traffic lights of a real El Jadida intersection driven by an ESP32 and a DQN agent, tested in a SUMO simulation of the real crossroads.',
+    descriptionAr:
+      'إشارات مرور تقاطع حقيقي في الجديدة يتحكم فيها ESP32 ووكيل DQN، مع اختبارها في محاكاة SUMO للتقاطع الحقيقي.',
+    detailedDescription: [
+      'Maquette ESP32 à 4 feux reliée par un pont Python à SUMO (carte OpenStreetMap, vue satellite en direct), en HTTP ou en MQTT.',
+      'Agent Double DQN écrit avec numpy : attente moyenne de 10,1 s contre 11,2 s pour le cycle fixe (−10 %) en simulation.',
+      'Supervision Node-RED (tableau de bord, historique), alertes WhatsApp via n8n ; projet d\'équipe IoT (4 personnes).',
+    ],
+    detailedDescriptionEn: [
+      'ESP32 model with 4 lights linked by a Python bridge to SUMO (OpenStreetMap map, live satellite view), over HTTP or MQTT.',
+      'Double DQN agent written with numpy: 10.1 s average wait versus 11.2 s for the fixed cycle (−10%) in simulation.',
+      'Node-RED supervision (dashboard, history), WhatsApp alerts through n8n; IoT team project (4 people).',
+    ],
+    detailedDescriptionAr: [
+      'نموذج ESP32 بأربع إشارات مرتبط عبر جسر Python بمحاكاة SUMO (خريطة OpenStreetMap وعرض بالأقمار الصناعية مباشرة)، عبر HTTP أو MQTT.',
+      'وكيل Double DQN مكتوب بـ numpy: متوسط انتظار 10,1 ث مقابل 11,2 ث للدورة الثابتة (−10٪) في المحاكاة.',
+      'مراقبة عبر Node-RED (لوحة متابعة وسجل) وتنبيهات واتساب عبر n8n؛ مشروع جماعي في إنترنت الأشياء (4 أشخاص).',
+    ],
+    category: ['IA', 'Data', 'Automatisation'],
+    badge: 'Projet d\'équipe – IoT, ENSA El Jadida',
+    badgeEn: 'Team project – IoT, ENSA El Jadida',
+    badgeAr: 'مشروع جماعي – إنترنت الأشياء، ENSA الجديدة',
+    year: '2026',
+    technologies: ['ESP32', 'Python', 'SUMO', 'DQN (numpy)', 'MQTT', 'Node-RED', 'n8n'],
+    screenshot: '/screenshots/feu-rouge.jpg',
+    githubUrl: 'https://github.com/IbtissamIraoui/feu-rouge-inteligent',
+    demoUrl: 'https://github.com/IbtissamIraoui/feu-rouge-inteligent/blob/master/demo/demo_carrefour_intelligent.mp4',
+  },
+  {
     id: 'chatbot-ensa-rag',
     title: 'Chatbot ENSA — RAG et LLM local',
     description:
