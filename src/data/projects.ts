@@ -211,6 +211,43 @@ export const projectsData: Project[] = [
     demoUrl: 'https://github.com/IbtissamIraoui/feu-rouge-inteligent/blob/master/demo/demo_carrefour_intelligent.mp4',
   },
   {
+    id: 'alya-skin-odoo',
+    title: 'Alya Skin — E-commerce Odoo 19 avec magasin 3D',
+    description:
+      'Parapharmacie en ligne fictive sous Odoo 19 : magasin à visiter en 3D, analyse de peau par IA et réapprovisionnement intelligent.',
+    descriptionEn:
+      'Fictional online skincare pharmacy on Odoo 19: a walk-through 3D store, AI skin analysis and smart replenishment.',
+    descriptionAr:
+      'متجر إلكتروني تجريبي لمستحضرات العناية بالبشرة على Odoo 19: متجر ثلاثي الأبعاد، وتحليل للبشرة بالذكاء الاصطناعي، وإعادة تموين ذكية.',
+    detailedDescription: [
+      'Cinq modules Odoo sur mesure en Python, reliés au stock, aux ventes, aux achats et au site web (PostgreSQL 15).',
+      'Visite 3D à la première personne avec Three.js : rayons, fiches produits avec stock réel, panier et caisse.',
+      'Analyse de peau cosmétique par IA (Gemini) avec consentement, routine personnalisée et rapport PDF ; la photo n\'est jamais enregistrée.',
+      'Réapprovisionnement : seuils dynamiques, analyse ABC, choix du meilleur fournisseur et demandes de prix.',
+    ],
+    detailedDescriptionEn: [
+      'Five custom Odoo modules in Python, connected to stock, sales, purchasing and the website (PostgreSQL 15).',
+      'First-person 3D visit with Three.js: aisles, product sheets with live stock, cart and checkout.',
+      'AI cosmetic skin analysis (Gemini) with consent, a personalised routine and a PDF report; the photo is never stored.',
+      'Replenishment: dynamic thresholds, ABC analysis, best-supplier choice and requests for quotation.',
+    ],
+    detailedDescriptionAr: [
+      'خمس وحدات Odoo مخصصة بلغة Python، مرتبطة بالمخزون والمبيعات والمشتريات والموقع (PostgreSQL 15).',
+      'زيارة ثلاثية الأبعاد من منظور الشخص الأول عبر Three.js: أروقة، وبطاقات منتجات بالمخزون الفعلي، وسلة وصندوق دفع.',
+      'تحليل تجميلي للبشرة بالذكاء الاصطناعي (Gemini) بموافقة الزبون، مع روتين مخصص وتقرير PDF؛ ولا تُحفظ الصورة أبدًا.',
+      'إعادة التموين: عتبات ديناميكية، وتحليل ABC، واختيار أفضل مورد، وطلبات عروض أسعار.',
+    ],
+    category: ['Full-Stack', 'IA', 'Web'],
+    badge: 'Projet d\'équipe – ERP, ENSA El Jadida',
+    badgeEn: 'Team project – ERP, ENSA El Jadida',
+    badgeAr: 'مشروع جماعي – ERP، ENSA الجديدة',
+    year: '2026',
+    technologies: ['Odoo 19', 'Python', 'PostgreSQL', 'JavaScript', 'Three.js', 'Gemini'],
+    screenshot: '/screenshots/alya-skin.jpg',
+    githubUrl: 'https://github.com/IbtissamIraoui/alya-skin-odoo',
+    demoUrl: null,
+  },
+  {
     id: 'chatbot-ensa-rag',
     title: 'Chatbot ENSA — RAG et LLM local',
     description:
